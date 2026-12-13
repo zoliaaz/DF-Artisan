@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DF artisan</title>
+<!--
+  Mise en page reprise de vos devis Batifree (mesurée sur le devis DE144).
+  Toutes les cotes sont en millimètres depuis le coin de la zone imprimable
+  (marges de page : 6 mm en haut et en bas, 5,3 mm à gauche, 3,2 mm à droite).
+-->
+<link rel="stylesheet" href="impression.css">
+</head>
+<body>
+<div class="outils">
+  <button id="pdf" title="Crée le PDF directement dans le dossier des PDF (sans régler de marges)">Créer le PDF</button>
+  <button id="imprimer">Imprimer</button>
+  <button id="sans-prix" title="Version de suivi de chantier : sans prix ni totaux, avec une colonne Notes pour écrire">Version sans prix</button>
+  <span class="zoom" title="Taille de l'aperçu à l'écran (n'a pas d'effet sur le PDF ni sur l'impression)">
+    <button id="zoom-moins" title="Réduire">−</button><button id="zoom-ajuster" title="Ajuster à la largeur de la fenêtre (cliquer à nouveau : taille réelle)">100 %</button><button id="zoom-plus" title="Agrandir">+</button>
+  </span>
+  <span class="info">« Créer le PDF » enregistre le fichier dans votre dossier des PDF (Paramètres > Général), avec exactement ces pages.</span>
+</div>
+<div id="zone"></div>
+<div class="avis-impression">Pour une facture, utilisez le bouton « Créer le PDF » : c'est le PDF au format Factur-X qu'il faut envoyer ou imprimer.</div>
+<script src="impression.js"></script>
+</body>
+</html>

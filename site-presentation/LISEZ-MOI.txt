@@ -1,0 +1,65 @@
+Site de présentation de DF artisan
+==================================
+
+Le site est fabriqué à partir des fichiers de ce dossier : on écrit les textes ici, puis une commande fabrique les
+pages web.
+
+FABRIQUER ET METTRE EN LIGNE
+- Commande :  python outils/fabriquer_site.py   ->  le site complet dans dist/site/
+- Ce dossier dist/site se met en ligne tel quel (GitHub Pages ou n'importe quel hébergement de pages web) : pas de
+  base de données, pas de programme côté serveur.
+- Pour le voir avant : ouvrir dist/site/index.html dans le navigateur. La documentation, elle, ne s'affiche que
+  servie : en ligne, ou « python -m http.server » dans dist/site, puis http://localhost:8000.
+- À refaire après chaque modification.
+
+CE QU'IL Y A DANS CE DOSSIER
+- site.json : nom du site, sous-titre, liens (module Plans en ligne, téléchargement, GitHub, contact).
+  Un lien vide cache son bouton.
+- pages/ : une page par menu de la colonne bleue (fichiers NN-nom.md).
+- images/ : vos captures (prioritaires sur celles de presentation/captures, même nom = remplacée).
+- modele/style.css et modele/site.js : l'apparence et le fonctionnement des boutons (rarement à toucher).
+
+UNE PAGE (pages/NN-nom.md)
+En tête, entre deux lignes « --- » :
+    ---
+    menu: Devis               nom dans la colonne bleue
+    icone: devis              accueil, info, devis, factures, clients, catalogue, suivi, rentabilite, plans,
+                              tableaux, eclairage, schemas, parametres
+    fichier: devis.html       nom de la page (index.html pour l'accueil)
+    titre: Les devis          titre de la barre du haut
+    bandeau: texte            (facultatif) encadré bleu en haut de la page
+    groupe: texte             (facultatif) petit titre au-dessus de ce menu dans la colonne
+    ---
+- NN range les menus : 00, 01, 10, 11… Une dizaine de plus (ex. de 15 à 20) = un trait de séparation dans le menu.
+- Nouvelle catégorie dans la colonne bleue = nouveau fichier : copier une page existante, changer l'en-tête et le
+  numéro. Elle devient une page à part, avec ses propres boutons.
+
+UN BOUTON DE LA BARRE DU HAUT (sous-catégorie)
+Chaque titre « ## » d'une page = un bouton. Seul le contenu du bouton choisi s'affiche ; il a sa propre adresse
+(ex. devis.html#analyse). Les boutons sont dans l'ordre du fichier ; s'il n'y a plus de place, la barre passe sur
+deux lignes toute seule.
+    ## Liste des devis
+    image: 01-devis-liste.png          capture (site-presentation/images ou presentation/captures)
+    Texte d'explication.               paragraphe ; une ligne vide = nouveau paragraphe
+    - [36,4] **Recherche** : …         point numéroté, avec son repère rouge sur la capture
+    - Point sans repère                point simple
+    bouton: Texte du bouton | {lien_plans}     bouton ; {nom} = un lien de site.json
+    style: cartes                      (accueil) les points en cartes
+Mise en forme du texte : **gras**, *italique*, [texte du lien](https://adresse).
+« [À compléter : …] » s'affiche encadré en orange : rappel d'un texte à écrire.
+
+PLACER UN REPÈRE
+Ouvrir la page avec « ?reperes » au bout de l'adresse (ex. devis.html?reperes), puis cliquer sur la capture à
+l'endroit voulu : la position s'affiche et est copiée, ex. [36,4]. La coller au début du point : « - [36,4] … ».
+Les numéros se suivent dans l'ordre des points.
+
+DOCUMENTATION
+Le menu « Documentation » ouvre la documentation complète du logiciel (web/aide), jointe au site à chaque
+fabrication.
+
+RESTE À FAIRE (structure livrée en 0.68.36)
+- Repères : placés seulement sur « Liste des devis » (exemple) ; les autres captures n'en ont pas encore.
+- Encadrés orange « À compléter » : À propos (qui vous êtes, contact) et une capture de l'étude d'éclairement.
+- site.json : liens de téléchargement, GitHub et contact vides (leurs boutons restent cachés).
+- Captures : celles de presentation/captures datent un peu (ex. tableaux) ; les vôtres vont dans
+  site-presentation/images.

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Import prix DF artisan</title>
+<style>
+body{font-family:Arial,sans-serif;font-size:14px;margin:16px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ddd;padding:4px 6px;vertical-align:top;font-size:13px}
+th{background:#f2f2f2;position:sticky;top:0}
+th[data-sort-key]{cursor:pointer;user-select:none}
+th[data-sort-key]:hover{background:#e3e3e3}
+.warn{color:#b45309;font-weight:bold}
+input[type=text]{width:150px;font-size:12px}
+button{padding:6px 12px;margin:4px 4px 4px 0;cursor:pointer}
+.btnRowFetch, .btnRowFetch3{padding:2px 6px;margin:0;font-size:12px}
+#status{color:#444;margin:8px 0}
+.prefix{font-weight:bold;color:#1976d2;margin-right:4px}
+.px.priceFound{font-weight:bold;padding:1px 4px;border-radius:3px}
+.px.priceFound a{color:inherit;text-decoration:none}
+.px.priceFound a:hover{text-decoration:underline}
+.px.priceDown{color:#15803d;background:#ecfdf5}
+.px.priceUp{color:#b91c1c;background:#fef2f2}
+.px.priceSame{color:#1f2937;background:#f3f4f6}
+.fluctAlert{font-weight:normal}
+.btnHistory{padding:2px 6px;margin:0;font-size:12px}
+#historyPanel{
+  position:fixed;top:80px;right:24px;z-index:1000;background:#fff;border:1px solid #ccc;
+  border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.2);padding:10px 12px;width:380px
+}
+#historyPanel .historyHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+#historyPanel .historyClose{padding:2px 8px;margin:0;font-size:12px}
+#historyPanel .historyBody{font-size:12px;color:#444}
+#progressWrap{display:none;align-items:center;gap:8px;margin:8px 0}
+#progressBar{width:260px;height:14px}
+#progressLabel{font-size:12px;color:#444;white-space:nowrap}
+tr.rowSelected{background:#dbeafe}
+tr.rowDel td{background:#fef2f2}
+tr.rowSelected td{background:#dbeafe}
+.delMark{font-weight:bold;color:#b91c1c}
+.btnUrl{padding:0 3px;margin:0;font-size:11px;line-height:1.3}
+.btnDelete{padding:2px 6px;margin:0;font-size:12px}
+#bulkBar{display:flex;align-items:center;gap:8px;margin:8px 0;background:#eef;padding:6px 10px;border-radius:4px;font-size:13px}
+#bulkBar button{font-size:12px;padding:4px 10px;margin:0}
+#bulkCount{font-weight:bold;min-width:160px}
+</style>
+</head>
+<body>
+<h2>Import des prix fournisseurs → DF artisan</h2>
+<div id="cibleDF" style="font-size:12px;color:#555;margin:-6px 0 8px"></div>
+<input type="text" id="search" placeholder="Filtrer (réf. ou désignation)...">
+<input type="text" id="liveFilter" placeholder="Filtrer les lignes affichées (en direct)..." style="width:260px">
+<label>Limite (test) : <input type="number" id="limit" value="1000" min="1" max="5000" style="width:60px"></label>
+<button id="btnTest">Tester la connexion</button>
+<button id="btnSearch">Rechercher les produits</button>
+<button id="btnFetch">Chercher les prix (source cochée) pour ces lignes</button>
+<button id="btnStop" style="display:none;background:#fee2e2">Arrêter</button>
+<button id="btnApply">Appliquer les modifications cochées</button>
+<button id="btnOptions" style="background:#eef">⚙️ Réglages</button>
+<div id="status"></div>
+<div id="progressWrap">
+  <progress id="progressBar" value="0" max="1"></progress>
+  <span id="progressLabel"></span>
+</div>
+<div id="bulkBar">
+  <span id="bulkCount">0 ligne(s) sélectionnée(s)</span>
+  <span style="color:#666">Appliquer à la sélection :</span>
+  <button id="bulkSonepar">Sonepar</button>
+  <button id="bulkRexel">Rexel</button>
+  <button id="bulkME">Matériel-Elec.</button>
+  <button id="bulkBrico">Bricomarché</button>
+  <button id="bulkNone">Aucun</button>
+  <button id="bulkClear">Désélectionner</button>
+  <span style="color:#666;margin-left:12px">|</span>
+  <button id="bulkExport" title="Exporte l'historique des prix des lignes sélectionnées dans un classeur Excel (récapitulatif + un onglet avec courbe par référence)">📤 Exporter l'historique (Excel)</button>
+</div>
+<p style="font-size:12px;color:#666;margin:0 0 8px">
+  Astuce : glisse la souris sur plusieurs lignes (en dehors des cases et boutons) pour les
+  sélectionner d'un coup ; Ctrl+clic ajoute/enlève une ligne, Maj+clic sélectionne une plage.
+  Un simple clic (sans glisser) ne sélectionne pas la ligne, pour pouvoir copier du texte normalement.
+</p>
+<table>
+<thead><tr>
+  <th data-sort-key="ref" title="Cliquer pour trier">Réf.</th>
+  <th data-sort-key="designation" title="Cliquer pour trier">Désignation</th>
+  <th data-sort-key="catalogPrice" title="Cliquer pour trier">Prix catalogue</th>
+  <th title="Diviser le prix trouvé par ce nombre (Sonepar et Bricomarché uniquement — Rexel et Matériel-Elec. affichent déjà un prix au mètre/à l'unité) — produit vendu par lot de N, ex. 2 ou 5 m">÷</th>
+  <th data-sort-key="sonepar" title="Cliquer pour trier (regroupe en dernier les lignes où Sonepar n'est pas le fournisseur coché, ou sans prix trouvé)">Sonepar</th>
+  <th data-sort-key="rexel" title="Cliquer pour trier (regroupe en dernier les lignes où Rexel n'est pas le fournisseur coché, ou sans prix trouvé)">Rexel</th>
+  <th data-sort-key="materielelectrique" title="Cliquer pour trier (regroupe en dernier les lignes où Matériel-Elec. n'est pas le fournisseur coché, ou sans prix trouvé)">Matériel-Elec.</th>
+  <th data-sort-key="bricomarche" title="Cliquer pour trier. Bricomarché ne fonctionne qu'avec un lien (bouton 🔗)">Bricomarché</th>
+  <th data-sort-key="none" title="Cliquer pour regrouper les lignes 'Aucun' (en bas, puis en haut au 2e clic)">Aucun</th>
+  <th>EAN (optionnel)</th><th>Réf./lien manuel</th>
+  <th data-sort-key="statut" title="Cliquer pour trier">Statut</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<script src="df.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

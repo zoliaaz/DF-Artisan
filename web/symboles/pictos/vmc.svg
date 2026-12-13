@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DF artisan — VMC (pictogramme des étiquettes, cadre 24 × 24).
+     Traits sans remplissage, couleur « currentColor » (noir à l'impression). Épaisseur : celle du programme si aucune n'est donnée. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><circle cx="12" cy="12" r="1.5"/><path d="M12 10.5C10 8.5 10.3 5.6 12.6 5c2 .6 1.4 3.6-.6 5.5zM13.5 12c2-2 4.9-1.7 5.5.6-.6 2-3.6 1.4-5.5-.6zM12 13.5c2 2 1.7 4.9-.6 5.5-2-.6-1.4-3.6.6-5.5zM10.5 12c-2 2-4.9 1.7-5.5-.6.6-2 3.6-1.4 5.5.6z"/></g>
+</svg>

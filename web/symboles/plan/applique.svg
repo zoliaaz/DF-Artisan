@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DF artisan — Applique (symbole du plan électrique, cadre -20…20 : posé contre un mur, le bas du dessin (y = 20) est
+     contre le mur). Couleur « currentColor » (celle du circuit à l'écran, noir à l'impression). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40" width="120" height="120">
+<g stroke="currentColor" fill="currentColor"><path d="M-11 5 A11 11 0 0 1 11 5 Z" fill="none"/><line x1="-5.5" y1="-4" x2="5.5" y2="3"/><line x1="-5.5" y1="3" x2="5.5" y2="-4"/></g>
+</svg>

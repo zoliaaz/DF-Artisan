@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DF artisan — Lave-vaisselle (pictogramme des étiquettes, cadre 24 × 24).
+     Traits sans remplissage, couleur « currentColor » (noir à l'impression). Épaisseur : celle du programme si aucune n'est donnée. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="2.5" width="17" height="19" rx="1.5"/><path d="M3.5 6.5h17"/><path d="M9 5h6"/><circle cx="8.3" cy="13.5" r="3.2"/><circle cx="8.3" cy="13.5" r="1.2"/><path d="M13.5 10h4l-.6 3.6a1.4 1.4 0 0 1-2.8 0z"/><path d="M15.5 15v2.5M14 18h3"/></g>
+</svg>

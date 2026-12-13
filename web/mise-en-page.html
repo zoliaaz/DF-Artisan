@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Personnalisation des devis et factures — DF artisan</title>
+<link rel="stylesheet" href="impression.css">
+<style>
+  /* éditeur : panneau à gauche, feuille A4 à droite (même dessin que l'impression) */
+  html, body { height: 100%; }
+  body.editeur { margin: 0; background: #e9eaee; font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; display: flex; flex-direction: column; overflow: hidden; }
+  .barre { background: #2d4ea2; color: #fff; padding: 8px 14px; display: flex; gap: 10px; align-items: center; flex: none; }
+  .barre h1 { font-size: 15px; margin: 0 10px 0 0; font-weight: 600; }
+  .barre .espace { flex: 1; }
+  .barre button { background: #fff; color: #2d4ea2; border: 0; border-radius: 5px; padding: 6px 12px; font-weight: 600; cursor: pointer; font-size: 13px; }
+  .barre button.secondaire { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.6); }
+  .barre .etat { font-size: 12px; opacity: .9; min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .barre h1, .barre button { white-space: nowrap; flex: none; }
+  .barre .espace { min-width: 8px; }
+  .barre select { padding: 5px 8px; border-radius: 5px; border: 0; font-size: 13px; max-width: 280px; }
+  .barre button:disabled { opacity: .85; cursor: default; }
+  #b-annuler:disabled, #b-retablir:disabled { opacity: .4; }
+  #b-annuler, #b-retablir { font-size: 16px; padding: 3px 10px; }
+  .corps-editeur { flex: 1; display: flex; min-height: 0; }
+  #panneau { width: 340px; flex: none; background: #fff; border-right: 1px solid #d5d9e2; overflow-y: auto; padding: 12px 14px 40px; }
+  #panneau h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: #2d4ea2; margin: 16px 0 6px; }
+  #panneau h2:first-child { margin-top: 0; }
+  #panneau .zone-ligne { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 5px; cursor: pointer; }
+  #panneau .zone-ligne:hover { background: #f1f4fb; }
+  #panneau .zone-ligne.sel { background: #e1e8f8; font-weight: 600; }
+  #panneau .zone-ligne.masquee .nom { color: #9aa1ad; text-decoration: line-through; }
+  #panneau .zone-ligne .nom { flex: 1; }
+  #panneau button.icone { border: 0; background: none; cursor: pointer; padding: 2px 5px; border-radius: 4px; color: #4b5563; font-size: 13px; }
+  #panneau button.icone:hover { background: #e5e7eb; }
+  #panneau .btn { border: 1px solid #c9ced8; background: #fff; border-radius: 5px; padding: 5px 10px; cursor: pointer; font-size: 12.5px; }
+  #panneau .btn:hover { background: #f3f5f9; }
+  #panneau .grille2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  #panneau label.ch { display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; color: #4b5563; }
+  #panneau input[type=text], #panneau select { padding: 4px 6px; border: 1px solid #c9ced8; border-radius: 4px; font-size: 13px; width: 100%; box-sizing: border-box; }
+  #panneau input[type=color] { width: 40px; height: 26px; padding: 1px; border: 1px solid #c9ced8; border-radius: 4px; cursor: pointer; }
+  #panneau .ligne { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+  #panneau .aide { font-size: 11.5px; color: #6b7280; line-height: 1.4; margin: 6px 0; }
+  #panneau .editeur-texte { border: 1px solid #c9ced8; border-radius: 4px; min-height: 90px; padding: 6px 8px; font-family: Calibri, Carlito, "Segoe UI", sans-serif; font-size: 10pt; line-height: 1.3; outline: none; background: #fff; }
+  #panneau .editeur-texte:focus { border-color: #2d4ea2; box-shadow: 0 0 0 2px #b9c7ea; }
+  #panneau .outils-riches { display: flex; gap: 3px; flex-wrap: wrap; margin-bottom: 4px; align-items: center; }
+  #panneau .outils-riches button { border: 1px solid #c9ced8; background: #fff; border-radius: 4px; min-width: 26px; height: 26px; cursor: pointer; }
+  #panneau .outils-riches select { width: auto; padding: 2px 4px; height: 26px; }
+  #feuille-zone { flex: 1; overflow: auto; position: relative; }
+  #echelle { transform-origin: 0 0; position: relative; margin: 18px auto; }
+  /* la feuille garde la police et la taille de l'impression (le reste de l'éditeur est en police d'écran) */
+  .page { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 10pt; color: #000; }
+  #echelle .page { margin: 0; }
+  .milieu { flex: 1; margin: 3mm 0; border: 0.4mm dashed #b9c0cf; border-radius: 2mm; display: flex; align-items: center; justify-content: center;
+            color: #8a93a5; font-family: "Segoe UI", sans-serif; font-size: 12pt; text-align: center; background: repeating-linear-gradient(-45deg, #fafbfd, #fafbfd 3mm, #f3f5f9 3mm, #f3f5f9 6mm); }
+  /* cadres de sélection par-dessus les zones */
+  .corps-apercu { flex: 1; display: flex; flex-direction: column; margin: 3mm 0; min-height: 0; }
+  .corps-apercu .milieu { margin: 2mm 0 0; }
+  .tableau-apercu { position: relative; }
+  .tableau-apercu table.lignes { margin: 0; }
+  .ed-tableau { inset: -1mm; }
+  /* document libre : le corps occupe la place entre l'en-tête et le pied */
+  .corps-libre-boite .tableau-apercu { display: flex; flex-direction: column; }
+  .corps-libre { flex: 1; min-height: 20mm; }
+  #panneau .cols-tableau .zone-ligne { padding: 2px 6px; }
+  .ed-cadre { position: absolute; z-index: 20; outline: 0.25mm dashed rgba(45, 78, 162, .45); cursor: move; }
+  .ed-cadre:hover { outline: 0.35mm solid rgba(45, 78, 162, .8); background: rgba(45, 78, 162, .04); }
+  .ed-cadre.sel { outline: 0.45mm solid #2d4ea2; background: rgba(45, 78, 162, .06); }
+  .ed-cadre .etiquette { position: absolute; left: 0; top: -4.2mm; font: 600 7.5pt "Segoe UI", sans-serif; color: #fff; background: #2d4ea2; padding: 0.3mm 1.5mm; border-radius: 1mm 1mm 0 0; white-space: nowrap; display: none; }
+  .ed-cadre.sel .etiquette, .ed-cadre:hover .etiquette { display: block; }
+  .ed-poignee { position: absolute; width: 2.6mm; height: 2.6mm; background: #fff; border: 0.4mm solid #2d4ea2; border-radius: 0.6mm; z-index: 2; display: none; }
+  .ed-cadre.sel .ed-poignee { display: block; }
+  .ed-poignee.se { right: -1.5mm; bottom: -1.5mm; cursor: nwse-resize; }
+  .ed-poignee.e { right: -1.5mm; top: calc(50% - 1.3mm); cursor: ew-resize; }
+  .ed-poignee.s { bottom: -1.5mm; left: calc(50% - 1.3mm); cursor: ns-resize; }
+  .ed-limite { position: absolute; left: -5.3mm; right: -3.2mm; height: 2.4mm; z-index: 25; cursor: ns-resize; }
+  .ed-limite::before { content: ""; position: absolute; left: 0; right: 0; top: 1.1mm; border-top: 0.35mm dashed #e07b00; }
+  .ed-limite span { position: absolute; right: 4mm; top: -3.4mm; font: 600 7.5pt "Segoe UI", sans-serif; color: #b45309; background: #fff4e5; padding: 0.2mm 1.5mm; border-radius: 1mm; }
+  .ed-limite:hover::before { border-top-style: solid; }
+  body.glisse, body.glisse * { user-select: none !important; }
+  .ed-guide { position: absolute; z-index: 30; pointer-events: none; }
+  .ed-guide.v { width: 0; border-left: 0.3mm solid #e0218a; }
+  .ed-guide.h { height: 0; border-top: 0.3mm solid #e0218a; }
+  .barre .zoom { display: inline-flex; }
+  .barre .zoom button { border-radius: 0; padding: 6px 10px; min-width: 34px; }
+  .barre .zoom button:first-child { border-radius: 5px 0 0 5px; }
+  .barre .zoom button:last-child { border-radius: 0 5px 5px 0; }
+  .barre .zoom #zoom-val { min-width: 62px; border-left: 0; border-right: 0; font-weight: 500; }
+  .ed-cadre.edition { pointer-events: none; background: transparent; }
+  .ed-cadre.edition .ed-poignee { display: none; }
+  .en-edition { outline: 0.4mm solid #2d4ea2; outline-offset: 0.3mm; z-index: 25; cursor: text; background: rgba(255,255,255,.85); }
+  .ed-trait { outline-style: dotted; }
+  .barre-flottante { position: fixed; z-index: 80; display: flex; gap: 2px; align-items: center; background: #fff; border: 1px solid #c9ced8; border-radius: 6px;
+                     padding: 3px 5px; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+  .barre-flottante button { border: 0; background: none; cursor: pointer; min-width: 26px; height: 26px; border-radius: 4px; font-size: 13px; color: #374151; }
+  .barre-flottante button:hover { background: #e5e7eb; }
+  .barre-flottante .sep { width: 1px; height: 18px; background: #d5d9e2; margin: 0 3px; }
+  .barre-flottante .pastille { display: inline-block; width: 13px; height: 13px; border-radius: 3px; border: 1px solid rgba(0,0,0,.2); vertical-align: middle; }
+  .barre-flottante select { height: 26px; padding: 0 4px; border: 1px solid #c9ced8; border-radius: 4px; font-size: 12px; max-width: 110px; }
+  .modale-fond { position: fixed; inset: 0; background: rgba(15, 23, 42, .35); z-index: 90; display: flex; align-items: flex-start; justify-content: center; padding-top: 8vh; }
+  .modale { background: #fff; border-radius: 8px; padding: 16px 18px; width: 520px; max-width: 92vw; max-height: 80vh; overflow: auto; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  .modale h2 { margin: 0 0 10px; font-size: 16px; color: #2d4ea2; }
+  .modale label.ch { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #4b5563; margin-bottom: 8px; }
+  .modale input[type=text], .modale textarea { padding: 6px 8px; border: 1px solid #c9ced8; border-radius: 4px; font: 13px "Segoe UI", system-ui, sans-serif; }
+  .modale .aide { font-size: 11.5px; color: #6b7280; }
+  /* zone mise en forme (même aspect que dans les Paramètres) */
+  .modale .riche { border: 1px solid #c9ced8; border-radius: 5px; background: #fff; }
+  .modale .barre-riche { display: flex; gap: 2px; align-items: center; padding: 3px 4px; border-bottom: 1px solid #e3e6ec; background: #f8f9fb; border-radius: 5px 5px 0 0; flex-wrap: wrap; }
+  .modale .barre-riche .sep { width: 1px; height: 18px; background: #c9ced8; margin: 0 4px; }
+  .modale .barre-riche .pastille { display: inline-block; width: 13px; height: 13px; border-radius: 3px; border: 1px solid rgba(0,0,0,.2); vertical-align: middle; }
+  .modale .barre-riche button.icone { border: 0; background: none; cursor: pointer; padding: 3px 6px; border-radius: 4px; color: #374151; font-size: 13px; min-width: 24px; }
+  .modale .barre-riche button.icone:hover { background: #e5e7eb; }
+  .modale .barre-riche select.choix-taille { width: auto; flex: none; height: 24px; padding: 0 4px; font-size: 12px; border: 1px solid #c9ced8; border-radius: 4px; margin: 0 2px; }
+  .modale .editeur-riche { min-height: 70px; padding: 7px 9px; outline: none; line-height: 1.4; font-size: 13px; color: #111; }
+  .modale .editeur-riche font[size="5"] { font-size: 17px; }
+  .modale .editeur-riche.vide::before { content: attr(data-placeholder); color: #9aa1ad; pointer-events: none; }
+  .modale-boutons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+  .modale .btn { border: 1px solid #c9ced8; background: #fff; border-radius: 5px; padding: 6px 14px; cursor: pointer; font-size: 13px; }
+  .modale .btn.principal { background: #2d4ea2; color: #fff; border-color: #2d4ea2; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #1f2937; color: #fff; padding: 9px 16px; border-radius: 6px; z-index: 100; font-size: 13px; }
+  .toast.erreur { background: #b42318; }
+</style>
+</head>
+<body class="editeur">
+<div class="barre">
+  <h1>Personnalisation des devis et factures</h1>
+  <select id="choix-modele" title="Modèle ouvert dans l'éditeur (★ = celui des devis, ◆ = celui des factures)"></select>
+  <select id="choix-doc" title="Document montré sur la feuille : le dernier devis, ou la dernière facture">
+    <option value="devis">montré sur un devis</option><option value="facture">montré sur une facture</option>
+  </select>
+  <span class="etat" id="etat"></span>
+  <span class="espace"></span>
+  <span class="zoom"><button class="secondaire" id="b-annuler" title="Annuler (Ctrl+Z)" disabled>↶</button><button class="secondaire" id="b-retablir" title="Rétablir (Ctrl+Y)" disabled>↷</button></span>
+  <span class="zoom" title="Zoom de la feuille (aussi Ctrl + molette sur la feuille, Ctrl + / Ctrl −)">
+    <button class="secondaire" id="zoom-moins" title="Dézoomer">−</button><button class="secondaire" id="zoom-val" title="Ajuster à la largeur">100 %</button><button class="secondaire" id="zoom-plus" title="Zoomer">+</button>
+  </span>
+  <button class="secondaire" id="b-defaut" title="Les devis s'imprimeront avec ce modèle">☆ Utiliser pour les devis</button>
+  <button class="secondaire" id="b-defaut-fact" title="Les factures s'imprimeront avec ce modèle">☆ Utiliser pour les factures</button>
+  <button class="secondaire" id="b-apercu" title="Enregistre, puis ouvre le dernier devis (ou la dernière facture) avec ce modèle">Aperçu</button>
+  <button id="b-enregistrer">Enregistrer</button>
+</div>
+<div class="corps-editeur">
+  <aside id="panneau"></aside>
+  <main id="feuille-zone"><div id="echelle"></div></main>
+</div>
+<script>window.EDITEUR_MISE_EN_PAGE = true;</script>
+<script src="impression.js"></script>
+<script src="riche.js"></script>
+<script src="mise-en-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+donnees/
+web/donnees/
+grammalecte/
+grammalecte.nouveau/
+__pycache__/
+emplacement_donnees.txt
+port.txt
+tiquettes/
+tiquettes.nouveau/
+dist/

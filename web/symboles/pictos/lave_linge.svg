@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DF artisan — Lave-linge (pictogramme des étiquettes, cadre 24 × 24).
+     Traits sans remplissage, couleur « currentColor » (noir à l'impression). Épaisseur : celle du programme si aucune n'est donnée. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="2.5" width="17" height="19" rx="1.5"/><path d="M3.5 6.5h17"/><circle cx="7" cy="4.5" r=".8" fill="currentColor"/><path d="M11 4.5h6"/><circle cx="12" cy="14" r="5.2"/><path d="M7.3 14.2c1.6-1.2 3.1 1.2 4.7 0s3.1 1.2 4.7 0"/><path d="M8 16.6c1.3.9 2.6.9 4 0s2.7-.9 4 0"/></g>
+</svg>

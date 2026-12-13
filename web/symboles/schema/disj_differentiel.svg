@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DF artisan — Disjoncteur différentiel (symbole du schéma unifilaire, cadre 40 × 60 : le fil arrive en haut au milieu (20, 0) et repart en bas (20, 60)).
+     Traits sans remplissage, couleur « currentColor » (noir à l'impression). Épaisseur : celle du programme si aucune n'est donnée. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 60" width="80" height="120">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 0v18"/><path d="M20 42L10.5 20"/><path d="M20 42v18"/><path d="M17 15l6 6M23 15l-6 6"/><ellipse cx="20" cy="51" rx="6" ry="2.6"/><path d="M14 51H7V31h8" stroke-dasharray="2 1.6"/></g>
+</svg>

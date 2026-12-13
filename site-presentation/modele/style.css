@@ -1,0 +1,95 @@
+/* Site de présentation de DF artisan : même structure que le logiciel (colonne bleue à gauche, barre du haut,
+ * page) ; simple, sans animation. */
+:root {
+  --fond: #e4e7ee;
+  --panneau: #ffffff;
+  --bord: #d9dce1;
+  --texte: #1f2430;
+  --discret: #687082;
+  --accent: #2d4ea2;
+  --accent-doux: #e8edf8;
+  --jaune: #f5d14b;
+  --repere: #d0201b;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { font: 15px/1.55 system-ui, "Segoe UI", Roboto, Arial, sans-serif; color: var(--texte); background: var(--fond); }
+a { color: var(--accent); }
+
+/* ---------- colonne bleue ---------- */
+.mise { display: flex; min-height: 100vh; }
+.colonne { width: 220px; flex: none; background: var(--accent); color: #fff; display: flex; flex-direction: column; padding: 14px 0 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.marque { font-weight: 700; font-size: 19px; padding: 0 18px 4px; color: #fff; text-decoration: none; }
+.marque-sous { font-size: 12px; color: #c9d4ef; padding: 0 18px 14px; line-height: 1.35; }
+.colonne nav { display: flex; flex-direction: column; gap: 2px; }
+.colonne nav a { display: flex; align-items: center; gap: 10px; color: #dfe6f7; text-decoration: none; padding: 10px 18px; border-left: 3px solid transparent; font-weight: 500; font-size: 14.5px; }
+.colonne nav a:hover { color: #fff; background: rgba(255,255,255,.06); }
+.colonne nav a.actif { color: #fff; border-left-color: var(--jaune); background: rgba(255,255,255,.1); }
+.colonne nav svg { flex: none; }
+.sep { border-top: 1px solid rgba(255,255,255,.22); margin: 6px 16px; }
+.pied { margin-top: auto; padding-top: 10px; }
+
+/* ---------- barre du haut : titre et sous-catégories ---------- */
+.page { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.barre-haut { position: sticky; top: 0; z-index: 2; background: var(--fond); padding: 14px 22px 10px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--bord); }
+.barre-haut h1 { margin: 0; font-size: 21px; }
+.onglets { display: flex; gap: 6px; flex-wrap: wrap; }
+.onglets a { padding: 5px 14px; border: 1px solid #c5cbd6; border-radius: 999px; background: #fff; color: var(--texte); text-decoration: none; font-size: 14px; }
+.onglets a:hover { border-color: var(--accent); }
+.onglets a.actif { background: var(--accent); border-color: var(--accent); color: #fff; }
+main { padding: 18px 22px 40px; }
+
+/* ---------- une fonctionnalité : capture à gauche, explications à droite ---------- */
+.fonction { background: var(--panneau); border: 1px solid var(--bord); border-radius: 8px; padding: 18px; margin-bottom: 18px; scroll-margin-top: 80px; }
+.fonction h2 { margin: 0 0 12px; font-size: 18px; }
+.fonction.avec-image { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr); gap: 22px; align-items: start; }
+.fonction.avec-image h2 { grid-column: 1 / -1; margin-bottom: 0; }
+.capture { position: relative; margin: 0; line-height: 0; border: 1px solid var(--bord); border-radius: 6px; overflow: hidden; }
+.capture img { width: 100%; height: auto; display: block; }
+.capture a { display: block; }
+.repere { position: absolute; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 50%; background: var(--repere); color: #fff; font: 700 13px/26px system-ui, sans-serif; text-align: center; box-shadow: 0 0 0 2px #fff; pointer-events: none; }
+.repere.vu { box-shadow: 0 0 0 4px var(--jaune); }
+.explication p { margin: 0 0 10px; }
+.explication ol, .explication ul { margin: 0 0 10px; padding-left: 0; list-style: none; }
+.explication li { position: relative; padding: 6px 0 6px 36px; border-top: 1px solid #eef0f3; }
+.explication li .num { position: absolute; left: 0; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--repere); color: #fff; font: 700 12.5px/24px system-ui, sans-serif; text-align: center; }
+.explication ul li { padding-left: 18px; }
+.explication ul li::before { content: "•"; position: absolute; left: 4px; color: var(--accent); }
+.boutons { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+.bouton { display: inline-block; padding: 9px 16px; border-radius: 6px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+.bouton:hover { background: #233f86; }
+.nav-groupe { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: #b9c7ea; padding: 4px 18px 2px; }
+.bandeau { margin: 0 0 16px; padding: 10px 14px; border: 1px solid #b9c7ea; border-left: 4px solid var(--accent); border-radius: 6px; background: var(--accent-doux); }
+.a-completer { background: #fff7ed; border: 1px dashed #f59e0b; padding: 6px 10px; border-radius: 6px; color: #7c2d12; }
+
+/* ---------- accueil : cartes ---------- */
+.fonction.cartes { padding: 26px; }
+.fonction.cartes > .explication > p:first-child { font-size: 17px; max-width: 760px; }
+.fonction.cartes ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+.fonction.cartes ul li { border: 1px solid var(--bord); border-radius: 8px; padding: 12px 14px; background: var(--accent-doux); }
+.fonction.cartes ul li::before { content: none; }
+.fonction.cartes ul li b { display: block; color: var(--accent); margin-bottom: 2px; }
+.fonction.cartes .capture { margin-top: 18px; }
+
+/* ---------- petits écrans : la colonne passe en haut ---------- */
+@media (max-width: 900px) {
+  .fonction.avec-image { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .mise { flex-direction: column; }
+  .colonne { width: auto; height: auto; position: static; padding: 10px 0 6px; }
+  .marque-sous { display: none; }
+  .colonne nav { flex-direction: row; flex-wrap: wrap; gap: 0; padding: 0 8px; }
+  .colonne nav a { padding: 6px 10px; border-left: 0; border-bottom: 2px solid transparent; font-size: 13.5px; }
+  .colonne nav a.actif { border-bottom-color: var(--jaune); }
+  .sep, .nav-groupe { display: none; }
+  .pied { margin-top: 0; padding-top: 0; }
+  .barre-haut { position: static; padding: 12px 16px 8px; }
+  main { padding: 14px 16px 30px; }
+  .fonction { padding: 14px; }
+}
+@media print {
+  .colonne, .onglets { display: none; }
+  .fonction { break-inside: avoid; display: block !important; }
+}

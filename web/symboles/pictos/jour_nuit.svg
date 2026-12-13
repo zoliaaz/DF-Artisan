@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DF artisan — Jour / nuit (heures creuses) (pictogramme des étiquettes, cadre 24 × 24).
+     Traits sans remplissage, couleur « currentColor » (noir à l'impression). Épaisseur : celle du programme si aucune n'est donnée. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="2.8"/><path d="M7.5 2v1.3M7.5 11.7V13M2 7.5h1.3M11.7 7.5H13M3.6 3.6l.9.9M10.5 10.5l.9.9M3.6 11.4l.9-.9M10.5 4.5l.9-.9"/><path d="M21 18.5a5.5 5.5 0 1 1-5.6-8 4.4 4.4 0 0 0 5.6 8z"/></g>
+</svg>

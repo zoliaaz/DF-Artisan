@@ -1,0 +1,277 @@
+{
+ "format": {
+  "pas": 18,
+  "hauteur": 30,
+  "modules": 13
+ },
+ "theme": "classique",
+ "installation": "mono",
+ "rangees": [
+  {
+   "modules": [
+    {
+     "genre": "general",
+     "appareil": "inter_sectionneur",
+     "rep": "QS1",
+     "calibre": "63 A",
+     "poles": "2P",
+     "largeur": 2,
+     "texte": "Coupure générale"
+    },
+    {
+     "genre": "diff",
+     "appareil": "inter_differentiel",
+     "rep": "ID1",
+     "calibre": "40 A",
+     "sens": "30 mA",
+     "type": "AC",
+     "poles": "2P",
+     "largeur": 2
+    },
+    {
+     "genre": "disj",
+     "appareil": "disjoncteur",
+     "rep": "Q1",
+     "calibre": "10 A",
+     "courbe": "C",
+     "poles": "1P+N",
+     "picto": "lumiere",
+     "texte": "Éclairage",
+     "desc": "Entrée"
+    },
+    {
+     "genre": "autre",
+     "appareil": "telerupteur",
+     "rep": "TL1",
+     "parent": "Q1",
+     "picto": "lumiere",
+     "texte": "Éclairage",
+     "desc": "Salon",
+     "commande": "S1"
+    },
+    {
+     "genre": "disj",
+     "appareil": "disjoncteur",
+     "rep": "Q2",
+     "calibre": "10 A",
+     "courbe": "C",
+     "poles": "1P+N",
+     "picto": "lumiere",
+     "texte": "Éclairage",
+     "desc": "Couloir"
+    },
+    {
+     "genre": "autre",
+     "appareil": "contacteur",
+     "rep": "KM1",
+     "parent": "Q2",
+     "picto": "exterieur",
+     "texte": "Éclairage",
+     "desc": "Extérieur",
+     "contacts": [
+      {
+       "t": "NO",
+       "dep": "Q2"
+      },
+      {
+       "t": "NO",
+       "dep": "H1"
+      }
+     ]
+    },
+    {
+     "genre": "disj",
+     "appareil": "disjoncteur",
+     "rep": "Q3",
+     "calibre": "2 A",
+     "courbe": "C",
+     "poles": "1P+N",
+     "texte": "Commande heures creuses"
+    },
+    {
+     "genre": "autre",
+     "appareil": "horloge",
+     "rep": "IH1",
+     "parent": "Q3"
+    },
+    {
+     "genre": "autre",
+     "appareil": "contacteur",
+     "rep": "KM2",
+     "parent": "Q3",
+     "commande": "IH1",
+     "note": "230 V",
+     "contacts": [
+      {
+       "t": "NO",
+       "dep": "Q4"
+      }
+     ]
+    },
+    {
+     "genre": "disj",
+     "appareil": "disjoncteur",
+     "rep": "Q4",
+     "calibre": "20 A",
+     "courbe": "C",
+     "poles": "1P+N",
+     "picto": "chauffe_eau",
+     "texte": "Chauffe-eau",
+     "desc": "Cellier",
+     "commande": "KM2"
+    }
+   ]
+  },
+  {
+   "modules": [
+    {
+     "genre": "diff",
+     "appareil": "inter_differentiel",
+     "rep": "ID2",
+     "calibre": "40 A",
+     "sens": "30 mA",
+     "type": "A",
+     "poles": "2P",
+     "largeur": 2
+    },
+    {
+     "genre": "disj",
+     "appareil": "disjoncteur",
+     "rep": "Q5",
+     "calibre": "2 A",
+     "courbe": "C",
+     "poles": "1P+N",
+     "texte": "Commande sécurité"
+    },
+    {
+     "genre": "autre",
+     "appareil": "bobine_mn",
+     "rep": "MN1",
+     "parent": "Q5",
+     "associe": "QS1",
+     "commande": "AU1",
+     "note": "230 V",
+     "contacts": [
+      {
+       "t": "NO",
+       "dep": "Q6",
+       "lib": "Voyant vert"
+      },
+      {
+       "t": "NF",
+       "dep": "Q6",
+       "lib": "Voyant rouge"
+      }
+     ]
+    },
+    {
+     "genre": "disj",
+     "appareil": "disjoncteur",
+     "rep": "Q6",
+     "calibre": "2 A",
+     "courbe": "C",
+     "poles": "1P+N",
+     "texte": "Signalisation",
+     "commande": "MN1"
+    },
+    {
+     "genre": "disj",
+     "appareil": "disjoncteur",
+     "rep": "Q7",
+     "calibre": "16 A",
+     "courbe": "C",
+     "poles": "1P+N",
+     "picto": "prise",
+     "texte": "Prises",
+     "desc": "Séjour",
+     "phase": "L1",
+     "recepteurs": 6,
+     "ajouts": [
+      {
+       "s": "interrupteur",
+       "rep": "S5",
+       "t": "Inter jour/nuit"
+      },
+      {
+       "s": "voyant",
+       "rep": "H3",
+       "t": "Présence"
+      }
+     ]
+    },
+    {
+     "genre": "disj",
+     "appareil": "disjoncteur",
+     "rep": "Q8",
+     "calibre": "20 A",
+     "courbe": "C",
+     "poles": "1P+N",
+     "picto": "vmc",
+     "texte": "VMC"
+    },
+    {
+     "genre": "autre",
+     "appareil": "autre",
+     "rep": "A1",
+     "parent": "Q8",
+     "sym_texte": "VMC",
+     "texte": "VMC",
+     "invisible": true,
+     "desc": "Combles",
+     "picto": "vmc"
+    },
+    {
+     "genre": "disj",
+     "appareil": "disjoncteur",
+     "rep": "Q9",
+     "calibre": "32 A",
+     "courbe": "C",
+     "poles": "1P+N",
+     "picto": "cuisson",
+     "texte": "Plaque de cuisson",
+     "desc": "Cuisine",
+     "section": "6",
+     "parent": "S4"
+    },
+    {
+     "genre": "autre",
+     "appareil": "poussoir",
+     "rep": "S1",
+     "picto": "lumiere",
+     "texte": "Poussoir",
+     "desc": "Salon"
+    },
+    {
+     "genre": "autre",
+     "appareil": "voyant",
+     "rep": "H1",
+     "parent": "Q2",
+     "commande": "KM1",
+     "texte": "Témoin",
+     "desc": "Extérieur allumé"
+    }
+   ]
+  },
+  {
+   "invisible": true,
+   "modules": [
+    {
+     "genre": "autre",
+     "appareil": "arret_urgence",
+     "rep": "AU1",
+     "picto": "arret_urgence",
+     "texte": "Arrêt d'urgence",
+     "desc": "Hors tableau"
+    },
+    {
+     "genre": "autre",
+     "appareil": "contact",
+     "rep": "S4",
+     "nf": true,
+     "texte": "Délesteur",
+     "desc": "Hors tableau"
+    }
+   ]
+  }
+ ]
+}

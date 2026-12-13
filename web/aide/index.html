@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DF artisan — documentation</title>
+<style>
+  :root { --texte: #1f2937; --doux: #6b7280; --accent: #1d4ed8; --fond: #f6f7f9; --bord: #e3e6ec; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 15px/1.6 system-ui, "Segoe UI", Arial, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--bord); padding: 8px 16px; display: flex; gap: 10px; align-items: center; }
+  header b { font-size: 16px; } header .espace { flex: 1; }
+  header input { padding: 6px 10px; border: 1px solid var(--bord); border-radius: 6px; width: min(320px, 50vw); font: inherit; }
+  header button { padding: 6px 12px; border: 1px solid var(--bord); border-radius: 6px; background: #fff; cursor: pointer; font: inherit; }
+  main { max-width: 900px; margin: 0 auto; padding: 8px 20px 60px; background: #fff; min-height: 100vh; box-shadow: 0 0 0 1px var(--bord); }
+  h1 { font-size: 28px; margin: 24px 0 6px; } h2 { font-size: 21px; margin: 34px 0 8px; padding-top: 8px; border-top: 2px solid var(--bord); scroll-margin-top: 60px; }
+  h3 { font-size: 17px; margin: 22px 0 6px; scroll-margin-top: 60px; }
+  a { color: var(--accent); } code { background: #f1f3f6; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  ul, ol { padding-left: 24px; margin: 6px 0; } li { margin: 2px 0; } hr { border: 0; border-top: 1px solid var(--bord); margin: 22px 0; }
+  p { margin: 8px 0; } em { color: var(--doux); }
+  pre { background: #f1f3f6; border: 1px solid var(--bord); border-radius: 6px; padding: 10px 12px; overflow-x: auto; font: 13px/1.45 Consolas, "Courier New", monospace; }
+  mark { background: #fde68a; padding: 0 1px; border-radius: 2px; }
+  .cache { display: none; } .aucun { color: var(--doux); padding: 20px 0; }
+  @media print { header { display: none; } main { box-shadow: none; max-width: none; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<header><b>DF artisan — documentation</b><span class="espace"></span>
+  <input id="cherche" type="search" placeholder="Chercher dans la documentation…">
+  <button onclick="window.print()">Imprimer</button></header>
+<main id="doc"><p class="aucun">Chargement…</p></main>
+<script>
+// Petit lecteur Markdown (titres, listes imbriquées, gras, italique, code, liens, traits) : la documentation
+// reste un simple fichier documentation.md, lisible aussi tel quel (et sur GitHub).
+const echap = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const ancre = t => t.trim().toLowerCase().replace(/[^\p{L}\p{N}\- ]/gu, "").replace(/ /g, "-");
+const enLigne = t => echap(t)
+  .replace(/`([^`]+)`/g, "<code>$1</code>")
+  .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+  .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+  .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, txt, url) => `<a href="${url}">${txt}</a>`);
+function versHtml(md) {
+  const out = [], pile = [];   // pile des listes ouvertes : { ind, type }
+  let para = [], bloc = null;   // bloc : lignes d'un bloc ``` (arborescence…)
+  const finPara = () => { if (para.length) { out.push("<p>" + enLigne(para.join(" ")) + "</p>"); para = []; } };
+  const fermerListes = ind => { while (pile.length && pile[pile.length - 1].ind >= ind) out.push("</li></" + pile.pop().type + ">"); };
+  for (const ligne of md.split(/\r?\n/)) {
+    if (/^```/.test(ligne)) { if (bloc) { out.push("<pre>" + echap(bloc.join("\n")) + "</pre>"); bloc = null; } else { finPara(); fermerListes(0); bloc = []; } continue; }
+    if (bloc) { bloc.push(ligne); continue; }
+    const li = ligne.match(/^(\s*)([-*]|\d+\.)\s+(.*)$/);
+    const h = ligne.match(/^(#{1,4})\s+(.*)$/);
+    if (h) { finPara(); fermerListes(0); const n = h[1].length; out.push(`<h${n} id="${ancre(h[2])}">${enLigne(h[2])}</h${n}>`); continue; }
+    if (/^---+\s*$/.test(ligne)) { finPara(); fermerListes(0); out.push("<hr>"); continue; }
+    if (li) {
+      finPara();
+      const ind = li[1].length, type = /\d/.test(li[2]) ? "ol" : "ul";
+      const haut = pile[pile.length - 1];
+      if (!haut || ind > haut.ind) { out.push("<" + type + "><li>"); pile.push({ ind, type }); }
+      else { fermerListes(ind + 1); out.push("</li><li>"); }
+      out.push(enLigne(li[3])); continue;
+    }
+    if (!ligne.trim()) { finPara(); fermerListes(0); continue; }
+    if (pile.length && /^\s+/.test(ligne)) { out.push(" " + enLigne(ligne.trim())); continue; }   // suite d'un point de liste
+    fermerListes(0); para.push(ligne.trim());
+  }
+  finPara(); fermerListes(0);
+  return out.join("");
+}
+const doc = document.getElementById("doc");
+fetch("documentation.md", { cache: "no-store" }).then(r => r.text()).then(md => {
+  doc.innerHTML = versHtml(md);
+  if (location.hash) { const c = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (c) c.scrollIntoView(); }
+}).catch(() => { doc.innerHTML = '<p class="aucun">Documentation introuvable.</p>'; });
+// recherche : ne garde que les paragraphes et points qui contiennent les mots, avec leur titre
+const cherche = document.getElementById("cherche");
+cherche.addEventListener("input", () => {
+  const mots = cherche.value.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").split(/\s+/).filter(Boolean);
+  doc.querySelectorAll("mark").forEach(m => m.replaceWith(m.textContent));
+  doc.normalize();
+  const blocs = doc.querySelectorAll("p, li, h2, h3, hr, ul, ol");
+  blocs.forEach(b => b.classList.remove("cache"));
+  if (!mots.length) return;
+  const sans = t => t.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+  // (de bas en haut : un point est gardé si un de ses sous-points l'est)
+  [...doc.querySelectorAll("p, li")].reverse().forEach(b => { const t = sans(b.textContent); b.classList.toggle("cache", !mots.every(m => t.includes(m)) && !b.querySelector("li:not(.cache)")); });
+  // les listes dont un point est gardé restent visibles (parents)
+  doc.querySelectorAll("li").forEach(l => { if (l.querySelector("li:not(.cache)")) l.classList.remove("cache"); });
+  doc.querySelectorAll("ul, ol").forEach(l => l.classList.toggle("cache", !l.querySelector(":scope > li:not(.cache)")));
+  doc.querySelectorAll("hr").forEach(x => x.classList.add("cache"));
+  // titres : visibles seulement si leur partie garde quelque chose
+  doc.querySelectorAll("h2, h3").forEach(t => {
+    let n = t.nextElementSibling, garde = false;
+    while (n && !(n.tagName === "H2" || (t.tagName === "H3" && n.tagName === "H3"))) { if (!n.classList.contains("cache") && !/^H[23]$/.test(n.tagName)) garde = true; n = n.nextElementSibling; }
+    t.classList.toggle("cache", !garde);
+  });
+  // surligner les mots
+  const marquer = el => { for (const n of [...el.childNodes]) { if (n.nodeType === 3) { const t = n.textContent, s = sans(t); let pos = -1, mot = null;
+      for (const m of mots.filter(x => x.length > 2 || mots.length === 1)) { const i = s.indexOf(m); if (i >= 0 && (pos < 0 || i < pos)) { pos = i; mot = m; } }
+      if (pos >= 0) { const mk = document.createElement("mark"); mk.textContent = t.slice(pos, pos + mot.length); const apres = document.createTextNode(t.slice(pos + mot.length)); n.replaceWith(document.createTextNode(t.slice(0, pos)), mk, apres); marquer({ childNodes: [apres] }); } }
+    else if (n.nodeType === 1 && n.tagName !== "MARK") marquer(n); } };
+  doc.querySelectorAll("p:not(.cache), li:not(.cache)").forEach(marquer);
+});
+</script>
+</body>
+</html>

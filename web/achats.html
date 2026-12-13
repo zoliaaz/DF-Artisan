@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Récapitulatif du matériel</title>
+<style>
+@page { size: A4; margin: 10mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 10pt; background: #e9eaee;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.outils { position: sticky; top: 0; background: #2d4ea2; color: #fff; padding: 8px 16px; display: flex; gap: 14px; align-items: center; font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; }
+.outils button { background: #fff; color: #2d4ea2; border: 0; border-radius: 5px; padding: 6px 14px; font-weight: 600; cursor: pointer; }
+.page { width: 210mm; min-height: 297mm; margin: 14px auto; background: #fff; padding: 10mm; box-shadow: 0 2px 12px rgba(0,0,0,.18); }
+@media print { body { background: #fff; } .outils { display: none; } .page { margin: 0; padding: 0; width: auto; min-height: 0; box-shadow: none; } }
+h1 { font-size: 16pt; margin: 0 0 3mm; }
+.entete { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 8mm; margin-bottom: 6mm; font-size: 10.5pt; }
+.entete b { display: inline-block; min-width: 26mm; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #e0e0e0; border: 0.6pt solid #000; padding: 1mm 1.2mm; font-size: 9.5pt; text-align: left; }
+td { border: 0.6pt solid #000; padding: 1mm 1.2mm; vertical-align: top; font-size: 10pt; }
+td.d, th.d { text-align: right; white-space: nowrap; }
+td.case { width: 18mm; }
+tr { break-inside: avoid; }
+h2 { font-size: 12pt; margin: 7mm 0 2mm; }
+.total td { font-weight: 700; border: 0; }
+.erreur { padding: 30px; color: #b42318; font-family: system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div class="outils"><button onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+<span>Liste du matériel à commander pour ce chantier (options non comprises).</span></div>
+<div id="zone"></div>
+<script>
+"use strict";
+function h(tag, attrs, ...enfants) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (v !== null && v !== undefined && v !== false) el.setAttribute(k, v);
+  for (const e of enfants.flat()) if (e !== null && e !== undefined && e !== false) el.append(e instanceof Node ? e : String(e));
+  return el;
+}
+const nb = (x, d = 2) => Number(x || 0).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const qte = x => Number(x || 0).toLocaleString("fr-FR", { maximumFractionDigits: 3 });
+function dateFr(iso) { if (!iso) return ""; const [a, m, j] = iso.slice(0, 10).split("-"); return `${j}/${m}/${a}`; }
+(async () => {
+  const id = new URLSearchParams(location.search).get("id");
+  const zone = document.getElementById("zone");
+  let r;
+  try {
+    const rep = await fetch(`/api/documents/${id}/achats`);
+    r = await rep.json();
+    if (!rep.ok) throw new Error(r.erreur || "Erreur");
+  } catch (e) { zone.append(h("div", { class: "erreur" }, "Impossible d'afficher la liste : " + e.message)); return; }
+  document.title = `${r.numero} - Récapitulatif du matériel - ${r.client_nom}`;
+  const page = h("div", { class: "page" },
+    h("h1", {}, "Récapitulatif du matériel pour le chantier"),
+    h("div", { class: "entete" },
+      h("div", {}, h("b", {}, "Affaire :"), r.objet || ""),
+      h("div", {}, h("b", {}, "Client :"), r.client_nom || ""),
+      h("div", {}, h("b", {}, "Référence :"), r.numero),
+      h("div", {}, h("b", {}, "Adresse :"), [(r.client || {}).adresse, [(r.client || {}).cp, (r.client || {}).ville].filter(Boolean).join(" ")].filter(Boolean).join(", ")),
+      h("div", {}, h("b", {}, "Mis à jour le :"), dateFr(r.modifie_le))),
+    h("table", {},
+      h("thead", {}, h("tr", {}, h("th", {}, "Code"), h("th", {}, "Description"), h("th", {}, "U."), h("th", { class: "d" }, "Prix U"),
+        h("th", { class: "d" }, "Qté"), h("th", {}, "Qté en stock"), h("th", {}, "Qté commandée"), h("th", {}, "Fournisseur"))),
+      h("tbody", {}, r.materiel.map(m => h("tr", {}, h("td", {}, m.ref), h("td", {}, m.designation), h("td", {}, m.unite),
+        h("td", { class: "d" }, nb(m.prix_achat)), h("td", { class: "d" }, qte(m.quantite)), h("td", { class: "case" }), h("td", { class: "case" }), h("td", {}, m.fournisseur)))),
+      h("tfoot", {}, h("tr", { class: "total" }, h("td", { colspan: 4, class: "d" }, "Total matériel HT :"), h("td", { class: "d" }, nb(r.total_materiel) + " €"), h("td", { colspan: 3 })))),
+    r.autres.length ? [h("h2", {}, "Autres (sous-traitance…)"), h("table", {}, h("tbody", {}, r.autres.map(m => h("tr", {}, h("td", {}, m.designation), h("td", { class: "d" }, qte(m.quantite)), h("td", { class: "d" }, nb(m.total) + " €")))))] : null,
+    r.main_oeuvre.length ? [h("h2", {}, "Main d'œuvre"), h("table", {},
+      h("thead", {}, h("tr", {}, h("th", {}, "Code"), h("th", { class: "d" }, "Taux horaire"), h("th", { class: "d" }, "Heures"), h("th", { class: "d" }, "Total"))),
+      h("tbody", {}, r.main_oeuvre.map(m => h("tr", {}, h("td", {}, m.code), h("td", { class: "d" }, nb(m.taux) + " €"), h("td", { class: "d" }, qte(m.quantite)), h("td", { class: "d" }, nb(m.total) + " €")))))] : null);
+  zone.append(page);
+})();
+</script>
+</body>
+</html>

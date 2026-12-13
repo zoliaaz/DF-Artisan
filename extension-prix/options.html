@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Réglages — Import Prix DF artisan</title>
+<style>
+body{font-family:Arial,sans-serif;font-size:14px;margin:20px;max-width:640px}
+h2{margin-top:0}
+label{display:block;margin:14px 0 4px;font-weight:bold}
+.hint{font-weight:normal;color:#666;font-size:12px;margin-top:2px}
+input[type=text]{width:100%;padding:6px;font-size:13px;box-sizing:border-box}
+button{padding:8px 16px;margin:16px 8px 4px 0;cursor:pointer}
+#status{margin-top:12px;white-space:pre-line}
+.ok{color:#1a7f37}
+.err{color:#b45309}
+</style>
+</head>
+<body>
+<h2>Réglages — Import Prix DF artisan</h2>
+<p>Les prix choisis sont écrits directement dans le catalogue de <b>DF artisan</b> (prix tarif, achat et vente
+recalculés avec la remise, les frais généraux et la marge de chaque article). DF artisan doit être lancé.
+Une sauvegarde du catalogue est faite avant les mises à jour (au plus une par heure).</p>
+
+<label for="dfUrl">Adresse de DF artisan
+  <div class="hint">L'extension met à jour le catalogue de l'installation de DF artisan qui tourne à cette adresse (son profil actif, dans son dossier des données). « Tester la connexion » montre la base visée.</div>
+</label>
+<input type="text" id="dfUrl" placeholder="http://localhost:8765">
+
+<label for="bricoStore">Magasin Bricomarché attendu
+  <div class="hint">Le prix Bricomarché n'est retenu que si ce nom apparaît dans « Retrait en magasin à … » sur la fiche (nom de votre ville). Vide : n'importe quel magasin.</div>
+</label>
+<input type="text" id="bricoStore" placeholder="ex. le nom de votre ville">
+
+<button id="btnSave">Enregistrer</button>
+<button id="btnTest">Tester la connexion</button>
+<button id="btnReprendre" title="Ajoute les choix (source, EAN, prix à l'unité) et l'historique de l'extension Import Prix Batifree (C:\BatifreePont) qui manquent dans DF artisan ; rien n'est écrasé">Reprendre les choix de l'ancienne extension (3.9)</button>
+<button id="btnChoisir" title="Choisir vous-même le fichier extension_choices.json de l'ancienne extension">Choisir le fichier…</button>
+<div id="status"></div>
+
+<p class="hint" style="margin-top:20px">Vos choix (source cochée, EAN, prix à l'unité) et l'historique des prix sont gardés par DF artisan,
+dans le dossier « prix_fournisseurs » de votre profil (repris de C:\BatifreePont la première fois).</p>
+
+<script src="df.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

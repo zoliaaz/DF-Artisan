@@ -1,0 +1,52 @@
+# Versions autonomes de DF artisan (avec leur propre Python), fabriquées par GitHub :
+# - à la main : onglet Actions > « Version autonome » > Run workflow (les fichiers sont dans « Artifacts ») ;
+# - à chaque version publiée (Releases) : les fichiers sont ajoutés à la version.
+# Windows : DF-artisan-<version>-autonome.zip ; Linux : DF-artisan-<version>-autonome-linux.tar.gz
+name: Version autonome
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          architecture: x86   # 32 bits : lit les fichiers Batifree (pilote Access 32 bits)
+      - run: python outils/preparer_autonome.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DF-artisan-autonome-windows
+          path: dist/*.zip
+      - if: github.event_name == 'release'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.zip --clobber
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python déplaçable (python-build-standalone, avec tkinter)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(gh release view -R astral-sh/python-build-standalone --json assets -q '.assets[].url' \
+                | grep -E 'cpython-3\.13\.[0-9]+%2B[0-9]+-x86_64-unknown-linux-gnu-install_only\.tar\.gz$|cpython-3\.13\.[0-9]+\+[0-9]+-x86_64-unknown-linux-gnu-install_only\.tar\.gz$' | head -1)
+          echo "Python : $url"
+          curl -sSL "$url" | tar xz -C "$RUNNER_TEMP"
+      - run: python3 outils/preparer_autonome.py --python "$RUNNER_TEMP/python"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DF-artisan-autonome-linux
+          path: dist/*.tar.gz
+      - if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.tar.gz --clobber

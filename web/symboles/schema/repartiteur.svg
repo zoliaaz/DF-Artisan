@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DF artisan — Répartiteur (symbole du schéma unifilaire, cadre 40 × 60 : le fil arrive en haut au milieu (20, 0) et repart en bas (20, 60)).
+     Traits sans remplissage, couleur « currentColor » (noir à l'impression). Épaisseur : celle du programme si aucune n'est donnée. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 60" width="80" height="120">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 0v25M20 35v25"/><rect x="5" y="25" width="30" height="10" rx=".5" fill="currentColor"/><circle cx="11" cy="30" r="1.8" fill="#fff" stroke="none"/><circle cx="20" cy="30" r="1.8" fill="#fff" stroke="none"/><circle cx="29" cy="30" r="1.8" fill="#fff" stroke="none"/></g>
+</svg>

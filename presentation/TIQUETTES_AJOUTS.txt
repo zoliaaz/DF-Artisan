@@ -1,0 +1,113 @@
+Tiquettes dans DF artisan : ce qui a été ajouté
+===============================================
+
+À l'attention de Christophe LEMOINE, auteur de Tiquettes (tiquettes.fr).
+
+Bonjour,
+
+DF artisan est un logiciel de devis et factures pour artisans du bâtiment. Il tourne sur le PC, dans le navigateur
+et sans connexion. Son module électricien (plans d'implantation, plans de pieuvre) s'appuie sur Tiquettes pour les
+tableaux électriques : les étiquettes, le schéma unifilaire, la nomenclature et le contrôle NF C 15-100 restent
+entièrement votre travail.
+
+Ce fichier présente ce que nous avons ajouté, d'abord dans Tiquettes même, puis autour de lui dans DF artisan.
+Ces idées pourront peut-être vous servir.
+
+Version adaptée : « Tiquettes pour DF artisan », partie de Tiquettes 2.2.9.
+Licence GNU AGPL v3. Code source : https://github.com/zoliaaz/tiquettes-dfartisan
+Les modifications sont marquées « DF artisan » dans le code. Dans DF artisan, votre nom, le lien vers tiquettes.fr et
+la licence sont affichés sur la page des tableaux et dans les paramètres ; on y précise qu'il ne s'agit pas de
+l'application officielle.
+
+
+1. CHANGEMENTS DANS TIQUETTES (version adaptée)
+-----------------------------------------------
+- Hors ligne : aucune connexion à tiquettes.fr (pas de statistiques, de vérification de version ni de redirection).
+  L'export pour étiqueteuses, qui a besoin de votre serveur, est retiré.
+- Projets enregistrés par DF artisan : chaque tableau est une fiche de DF artisan (index.html?dfa=<id>), lue et
+  enregistrée par son API locale au lieu du stockage du navigateur. Chaque tableau est rattaché à un client, un devis et
+  une adresse de chantier.
+- Page de garde : remplie avec les coordonnées de l'entreprise (logo, nom, SIRET, adresse, téléphone, e-mail) et celles
+  du client. Seuls les champs vides sont remplis, rien n'est écrasé. En bas : « Étiquettes réalisées avec DF artisan —
+  module Tableaux basé sur Tiquettes de Christophe LEMOINE (https://www.tiquettes.fr) — version ... ».
+- « Mes thèmes » : un thème modifié peut être enregistré sous un nom et resservir pour tous les tableaux.
+- Impression par le navigateur, sans le moteur PDF du serveur :
+  . les pictogrammes sont insérés en SVG déjà colorés. Firefox transforme en image basse résolution les éléments
+    colorés par un filtre CSS : en SVG, ils restent vectoriels et nets ;
+  . les options du menu Imprimer sont respectées (calibre sous chaque module, lignes de coupe et ciseaux, A4 ou A3) ;
+  . le schéma est imprimé en folios A4 paysage : « Schéma unifilaire - Folio N », nom du tableau, révision,
+    pagination, version de Tiquettes. Chaque groupe (le différentiel et ses départs) reste entier sur une feuille.
+- Schéma : la bobine des télérupteurs et des contacteurs est dessinée à l'horizontale, ce qui donne un symbole moins
+  haut.
+- Construction sans Vite : node dfa/build.mjs (esbuild). Le sélecteur de couleur de react-color est remplacé par
+  celui du navigateur ; sanitize-filename et compare-versions sont remplacés par de petites fonctions équivalentes.
+
+
+2. AUTOUR DE TIQUETTES, DANS DF ARTISAN
+---------------------------------------
+Ces fonctions sont du côté de DF artisan. Elles ne touchent pas au code de Tiquettes : elles écrivent un projet
+Tiquettes ordinaire ({ switchboard, printOptions }).
+
+a) Plan d'implantation → tableau
+   Le tableau est rempli d'après les circuits du plan électrique :
+   - un disjoncteur par circuit (func "q", courbe C, 1P+N), avec :
+     . le calibre et la section ;
+     . le nom du circuit, ou les pièces desservies pour l'éclairage ;
+     . le repère C1, C2… et les pièces dans la description ;
+   - le pictogramme est choisi d'après les appareils du circuit (lave-linge, plaque, four, VMC, borne de recharge,
+     éclairage, prises…) ;
+   - les circuits sont rangés sous des interrupteurs différentiels 30 mA (func "id"), une rangée par différentiel,
+     8 circuits au plus par différentiel :
+     . type A pour la cuisson (plaque, cuisinière) et le lave-linge (exigence de la NF C 15-100) ;
+     . la borne de recharge sur un différentiel à elle seule (type à choisir selon la notice de la borne) ;
+     . un ou plusieurs type AC ; les autres circuits sont rangés là où il reste de la place (type A ou AC) ;
+     . les circuits d'éclairage et de prises sont répartis sur plusieurs différentiels, pour qu'un déclenchement ne
+       coupe pas toute la lumière ni toutes les prises ;
+   - une fenêtre de contrôle s'affiche avant la création ; plus tard, on peut remplacer le contenu du tableau déjà
+     fait.
+
+b) Installations à plusieurs armoires (TGBT, tableaux divisionnaires)
+   - Un onglet par armoire de la même installation (même devis, ou même client), regroupés par bâtiment. Chaque onglet
+     indique d'où vient l'alimentation, par exemple « TD garage ← TGBT Q5 32A ».
+   - « + Armoire » crée une armoire alimentée par celle qui est ouverte.
+   - « Armoire… » sert à régler :
+     . le nom de l'armoire ;
+     . le bâtiment (Maison, Garage, Bâtiment B…) ;
+     . l'armoire qui l'alimente ;
+     . le départ (disjoncteur, interrupteur, différentiel…) d'où part son alimentation. Ce départ reçoit
+       « → nom de l'armoire » dans sa description, ce qui se lit sur l'étiquette et dans la nomenclature.
+   - Schéma synoptique : un arbre des armoires, de la tête vers les divisionnaires. Chaque liaison porte son départ
+     (repère, calibre, section) ; les armoires d'un même bâtiment sont dans un cadre pointillé. Il est imprimable.
+   - Le lien entre armoires est gardé par DF artisan, à côté du projet Tiquettes :
+     armoire = { parent, depart, libelle, batiment, groupe }
+     Tiquettes ne le voit pas, et il est conservé quand Tiquettes réenregistre le projet.
+   - Depuis un plan qui a plusieurs symboles « tableau », un tableau est créé par armoire, chacun avec ses circuits.
+     L'armoire mère reçoit en haut un disjoncteur « Alim … » pour chaque armoire qu'elle alimente (calibre et
+     section du départ). Chaque tableau sait d'où il est alimenté.
+
+c) Saisie rapide au clavier
+   - Le tableau rempli comme une nomenclature : une ligne par module (rangée, repère, fonction, calibre, courbe, pôles,
+     section, sensibilité, type, parent, libellé, annotations, largeur), Tab et Entrée pour passer de case en case ;
+     DF artisan écrit le projet Tiquettes puis le recharge.
+   - Depuis un plan : le nombre de récepteurs de chaque circuit dans les annotations (« 6 PC, 1 LL »).
+
+d) Divers
+   - Chaque tableau apparaît dans la fiche du client et dans le devis.
+   - « ↗ Onglet » ouvre le tableau en grand dans un onglet à part.
+   - Le tableau s'enregistre tout seul.
+
+
+3. IDÉES POUR TIQUETTES, SI ELLES VOUS INTÉRESSENT
+--------------------------------------------------
+- Plusieurs armoires dans un même projet, avec un lien « armoire alimentée par tel départ de telle armoire » et un
+  schéma synoptique de la hiérarchie.
+- Un champ « bâtiment » pour regrouper les armoires.
+- Des calibres au-delà de 250 A (315, 400, 500, 630, 800, 1000, 1250, 1600 A) pour les installations en tarif
+  jaune ou vert : inter-sectionneur et disjoncteur général de 400 A, gros disjoncteurs de départ vers les bâtiments.
+- Des appareils sans coffret (gros appareils posés seuls, avant les armoires) dans la hiérarchie des armoires.
+- Pictogrammes en SVG déjà colorés à l'impression, pour garder des étiquettes nettes quand on imprime par le
+  navigateur.
+
+Merci pour Tiquettes, qui rend un vrai service aux électriciens.
+
+[Votre nom] — électricien, à l'origine de DF artisan

@@ -1,0 +1,57 @@
+{
+  "manifest_version": 2,
+  "name": "Import Prix DF artisan",
+  "version": "4.5",
+  "description": "Recherche des prix fournisseurs et mise à jour du catalogue de DF artisan",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "import-prix-dfartisan@local",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ],
+        "optional": []
+      }
+    }
+  },
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "storage",
+    "https://eu.dif.rexel.com/*",
+    "https://www.rexel.fr/*",
+    "https://*.rexel.fr/*",
+    "https://*.rexel.com/*",
+    "https://www.materielelectrique.com/*",
+    "https://www.bricomarche.com/*",
+    "https://*.bricomarche.com/*",
+    "https://www.sonepar.fr/*",
+    "https://*.sonepar.fr/*",
+    "https://*.sonepar.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "scripts": [
+      "df.js",
+      "background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.sonepar.fr/catalog/fr-fr/products/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "browser_action": {
+    "default_title": "Import prix DF artisan"
+  }
+}

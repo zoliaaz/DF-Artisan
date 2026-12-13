@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DF artisan — Arrêt d'urgence (bouton coup de poing, contact NF) (symbole du schéma unifilaire, cadre 40 × 60 : le fil arrive en haut au milieu (20, 0) et repart en bas (20, 60)).
+     Traits sans remplissage, couleur « currentColor » (noir à l'impression). Épaisseur : celle du programme si aucune n'est donnée. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 60" width="80" height="120">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 0v18h9"/><path d="M20 42L30.5 15.5"/><path d="M20 42v18"/><path d="M24.4 31H8" stroke-dasharray="2 1.6"/><path d="M8 25v12"/><path d="M7.5 25a6 6 0 0 0 0 12z"/></g>
+</svg>

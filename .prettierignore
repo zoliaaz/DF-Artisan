@@ -1,0 +1,9 @@
+web/vendor/
+app/vendor/
+grammalecte/
+tiquettes/
+donnees/
+dist/
+*.html
+*.css
+*.md

@@ -1,0 +1,22 @@
+# Réglages des outils de vérification et de mise en forme (aucun n'est nécessaire pour faire tourner DF artisan).
+# Voir ARCHITECTURE.md, « Vérifier le code ».
+
+[tool.black]
+line-length = 130
+skip-string-normalization = true
+extend-exclude = "app/vendor|grammalecte|tiquettes|donnees|dist"
+
+[tool.ruff]
+line-length = 130
+extend-exclude = ["app/vendor", "grammalecte", "tiquettes", "donnees", "dist"]
+
+[tool.ruff.lint]
+select = ["F", "E9", "B", "PLE"]
+# B007/B008/B023/B904/B905 : écritures volontaires (Decimal en valeur par défaut, immuable) (variables de boucle, lambdas utilisées tout de suite, raise dans except)
+ignore = ["B007", "B008", "B023", "B904", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+# les parties du serveur partagent un seul espace de noms (voir app/serveur.py) : ruff, qui lit un fichier à la fois,
+# ne voit pas les noms définis dans les autres parties ; outils/verifier_code.py les vérifie toutes ensemble
+"app/serveur.py" = ["F401", "F821"]
+"app/parties/*.py" = ["F401", "F821", "F811"]

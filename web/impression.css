@@ -1,0 +1,233 @@
+/* Mise en page d'impression (devis) : partagée par l'aperçu et l'éditeur d'en-tête / pied de page */
+@page { size: A4; margin: 6mm 3.2mm 6mm 5.3mm; }
+:root { --gris: #e0e0e0; --vert: #c0ffc0; --rouge: #ff0000; --bleu: #2c3a8f; --trait: 0.9pt; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 10pt; color: #000; background: #e9eaee;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.outils { position: sticky; top: 0; z-index: 5; background: #2d4ea2; color: #fff; padding: 8px 16px; display: flex; gap: 14px; align-items: center;
+          font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; }
+.outils .zoom { display: inline-flex; gap: 2px; flex: none; }
+.outils .zoom button { padding: 6px 10px; min-width: 34px; }
+.outils .zoom #zoom-ajuster { min-width: 62px; }
+.outils button { background: #fff; color: #2d4ea2; border: 0; border-radius: 5px; padding: 6px 14px; font-weight: 600; cursor: pointer; font-size: 13px; }
+
+/* feuille : à l'écran on dessine la page entière avec ses marges ; le découpage en pages est fait par
+   impression.js (hauteur utile fixe), donc l'aperçu à l'écran = l'impression, page par page */
+.page { width: 210mm; height: 297mm; margin: 14px auto; background: #fff; padding: 6mm 3.2mm 6mm 5.3mm;
+        box-shadow: 0 2px 12px rgba(0,0,0,.18); position: relative; overflow: hidden; }
+.contenu { height: 279mm; display: flex; flex-direction: column; overflow: hidden; }
+.contenu > * { flex-shrink: 0; }   /* rien ne se tasse : ce qui ne tient pas passe à la page suivante */
+td.num-long { font-size: 7.5pt !important; letter-spacing: -0.2px; white-space: nowrap; }   /* 1.1.1.1 et 1.1.1.1.1 : tiennent dans la colonne N° */
+.num-page { height: 5mm; padding-top: 1.2mm; text-align: right; font-family: Tahoma, Verdana, "DejaVu Sans", sans-serif; font-size: 10pt; padding-right: 3mm; white-space: pre; }
+@media print {
+  body { background: #fff; }
+  .outils { display: none; }
+  #zone { zoom: 1 !important; }
+  .page { margin: 0; padding: 0; box-shadow: none; width: auto; height: 284.5mm; break-after: page; }
+  .page:last-child { break-after: auto; }
+}
+
+/* ---- en-tête (positions mesurées) ---- */
+.entete { position: relative; height: 63.4mm; flex: none; }
+.entete > * { position: absolute; }
+.logo { left: 2.5mm; top: 0.7mm; width: 55mm; }
+.nom-texte { left: 2.5mm; top: 3mm; font-size: 20pt; font-weight: 700; color: var(--bleu); }
+.emetteur { left: 2.6mm; top: 14.4mm; width: 62mm; font-size: 11pt; line-height: 4.85mm; }
+.emetteur .activite { color: var(--bleu); font-weight: 700; }
+.emetteur .dirigeant { font-weight: 700; }
+.emetteur .tel { margin-top: 2.25mm; }
+.emetteur .legal { margin-top: 0.75mm; font-size: 9pt; line-height: 3.9mm; }
+.emetteur b { font-weight: 700; }
+
+.destinataire { left: 118.7mm; top: -0.1mm; width: 81.2mm; height: 26.7mm; border: var(--trait) solid #000; border-radius: 4mm;
+                padding: 4.1mm 3mm 0 6.9mm; font-size: 10pt; line-height: 5.1mm; }
+.destinataire .nom { font-weight: 700; font-size: 11pt; }
+.destinataire.avec-ident { padding-top: 2.6mm; }
+.destinataire.serre { line-height: 4.3mm; }
+.destinataire .interlocuteur { font-weight: 700; font-size: 9.5pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.destinataire .ident { font-size: 8pt; line-height: 3.6mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.cartouche { left: 63.8mm; top: 30.2mm; width: 135.5mm; height: 23.3mm; border-radius: 4mm; overflow: hidden; }
+/* le contour est dessiné par-dessus le contenu : la bande verte de l'objet ne le recouvre jamais */
+.cartouche::after { content: ""; position: absolute; inset: 0; border: var(--cadre-trait, var(--trait)) solid var(--cadre-couleur, #000); border-radius: var(--cadre-arrondi, 4mm); pointer-events: none; z-index: 2; }
+.cartouche .numero { position: absolute; left: 1.9mm; top: 0.4mm; font-size: 16pt; font-weight: 700; white-space: nowrap; }
+.cartouche .date { position: absolute; left: 52.4mm; top: 0.6mm; font-size: 14pt; white-space: nowrap; }
+.cartouche .date b { font-weight: 700; margin-right: 1.5mm; }
+.cartouche .gratuit { position: absolute; right: 0; top: 0; font-size: 10pt; padding: 0.15mm 1.3mm 0.4mm 1.6mm;
+                      border-left: var(--trait) solid #000; border-bottom: var(--trait) solid #000; border-bottom-left-radius: 2.2mm; }
+.cartouche .objet { position: absolute; left: 0; right: 0; top: 8.5mm; height: 6.6mm; background: var(--vert); font-size: 12pt; font-weight: 700;
+                    padding: 0.55mm 0 0 0.3mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cartouche .chantier { position: absolute; left: 0.3mm; right: 1mm; top: 15.9mm; font-size: 10pt; line-height: 4.3mm; display: flex; gap: 1.5mm; }
+.cartouche .chantier b { white-space: nowrap; }
+.cartouche .lignes-chantier div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* zone d'introduction (mise en forme libre : gras, souligné, couleur…) */
+.note-rouge { font-size: 12pt; margin: 0 0 0 4.1mm; min-height: 7.7mm; line-height: 5.1mm; }
+.note-rouge p { margin: 0; }
+.note-rouge font[size="5"] { font-size: 15pt; } .note-rouge font[size="3"] { font-size: 12pt; } .note-rouge font[size="2"] { font-size: 10pt; }
+
+/* ---- tableau des lignes ---- */
+table.lignes { width: 100%; border-collapse: collapse; table-layout: fixed; }
+table.lignes th { background: var(--fond-titres, var(--gris)); font-weight: 700; font-size: 11pt; text-align: left; border: var(--trait) solid var(--couleur-tableau, #000);
+                  height: 6.4mm; padding: 0 0.8mm; }
+table.lignes td { border-left: var(--trait) solid var(--couleur-tableau, #000); border-right: var(--trait) solid var(--couleur-tableau, #000); vertical-align: top;
+                  padding: 0.4mm 0.8mm var(--espace-lignes, 2.4mm); font-size: 11pt; }
+table.lignes tbody tr:last-child td { border-bottom: var(--trait) solid var(--couleur-tableau, #000); padding-bottom: 1.2mm; }
+/* options du tableau (Réglages) : sans traits verticaux entre les colonnes, traits entre les lignes */
+table.lignes.sans-verticales td, table.lignes.sans-verticales th { border-left: 0; border-right: 0; }
+table.lignes.sans-verticales td:first-child, table.lignes.sans-verticales th:first-child { border-left: var(--trait) solid var(--couleur-tableau, #000); }
+table.lignes.sans-verticales td:last-child, table.lignes.sans-verticales th:last-child { border-right: var(--trait) solid var(--couleur-tableau, #000); }
+table.lignes.avec-separateurs tbody tr + tr:not(.sous-total) > td { border-top: var(--separateur); }
+/* coins arrondis : le contour est porté par le tableau, les cellules gardent les traits intérieurs */
+table.lignes.arrondi { border-collapse: separate; border-spacing: 0; border: var(--trait) solid var(--couleur-tableau, #000); border-radius: var(--arrondi-tableau); overflow: hidden; }
+table.lignes.arrondi th, table.lignes.arrondi td { border: 0; }
+table.lignes.arrondi th { border-bottom: var(--trait) solid var(--couleur-tableau, #000); }
+table.lignes.arrondi th + th, table.lignes.arrondi td + td { border-left: var(--trait) solid var(--couleur-tableau, #000); }
+table.lignes.arrondi.sans-verticales th + th, table.lignes.arrondi.sans-verticales td + td { border-left: 0; }
+table.lignes.arrondi th:first-child { border-top-left-radius: var(--arrondi-tableau); }
+table.lignes.arrondi th:last-child { border-top-right-radius: var(--arrondi-tableau); }
+table.lignes.arrondi.sans-verticales :is(td, th):is(:first-child, :last-child) { border-left: 0; border-right: 0; }
+table.lignes.arrondi tbody tr:last-child td { border-bottom: 0; }
+/* version sans prix (suivi de chantier) : case « fait » et place pour écrire */
+table.lignes col.c-notes { width: 50mm; }
+.sans-prix table.lignes tbody td { padding-bottom: 5mm; }
+.mention-suivi { font-size: 11pt; font-weight: 700; margin: 0 0 2mm 2.5mm; }
+table.lignes col.c-num { width: 15.2mm; } table.lignes col.c-u { width: 8.2mm; } table.lignes col.c-q { width: 11.3mm; }
+table.lignes col.c-pu { width: 15.4mm; } table.lignes col.c-tot { width: 20.3mm; } table.lignes col.c-tva { width: 8.8mm; }
+table.lignes th.d, table.lignes td.d { text-align: right; }
+table.lignes th.u, table.lignes td.u { text-align: center; padding: 0.5mm 0; }
+table.lignes .arial { font-family: Arial, "Liberation Sans", sans-serif; }
+table.lignes td.desc { font-size: var(--taille-desc, 12pt); line-height: 1.22; padding-left: 0.2mm; padding-right: 0.6mm; overflow-wrap: break-word; }
+table.lignes td.desc b { font-weight: 700; }
+table.lignes td.desc .puce { position: relative; padding-left: 4.2mm; }
+table.lignes td.desc .puce::before { content: "•"; position: absolute; left: 0.8mm; }
+table.lignes td.desc .vide { height: 1.22em; }
+table.lignes tr.titre td { font-weight: 700; font-size: var(--taille-desc, 12pt); padding-top: 1.5mm; }
+table.lignes tr.texte td.desc { font-style: italic; }
+table.lignes tr.lot td { font-weight: 700; font-style: italic; font-size: 12pt; padding-top: 1.6mm; padding-bottom: 1.2mm; color: var(--couleur-lot, #000); }
+table.lignes tr.lot td, table.lignes tr.lot td.desc { font-size: var(--taille-lot, 13pt); line-height: 1.25; }
+table.lignes tr.sous-total td { font-weight: 700; font-style: italic; font-size: var(--taille-lot, 11pt); padding-top: 0; padding-bottom: 3mm; color: var(--couleur-lot, #000); }
+table.lignes tr.sous-total td.desc { text-align: left; padding-right: 3mm; }
+table.lignes td.d { white-space: nowrap; overflow: hidden; }
+table.lignes tr.option td { color: #555; font-style: italic; }
+table.lignes .mention-option { font-size: 11.5pt; font-weight: 700; font-style: italic; color: #b45309; text-decoration: none; margin-top: 0.8mm; }
+.note-options { position: absolute; right: 0; bottom: 0; font-size: 9.5pt; font-style: italic; }
+
+/* ---- récapitulatif ---- */
+.recap { position: relative; height: 22mm; margin-top: 7.8mm; break-inside: avoid; flex: none; }
+table.tva { position: absolute; left: 2.5mm; top: 0; border-collapse: collapse; font-family: Tahoma, Verdana, "DejaVu Sans", sans-serif; font-size: 9.8pt; table-layout: fixed; }
+table.tva th, table.tva td { border: var(--trait) solid #000; height: 6.1mm; padding: 0 1mm; }
+table.tva th { background: var(--gris); font-weight: 700; text-align: center; }
+table.tva td { text-align: right; } table.tva td:first-child { text-align: left; }
+table.totaux { position: absolute; right: 0; top: 0; border-collapse: collapse; font-family: Tahoma, Verdana, "DejaVu Sans", sans-serif; font-size: 9.8pt; table-layout: fixed; width: 76.3mm; }
+table.totaux td { border: var(--trait) solid #000; height: 6.35mm; padding: 0 1mm; }
+table.totaux td:first-child { background: var(--gris); font-weight: 700; font-style: italic; width: 50mm; font-size: 10pt; }
+table.totaux td:last-child { text-align: right; }
+table.totaux tr.poste td:first-child { font-weight: 400; font-style: italic; background: #f2f2f2; }
+table.totaux tr.poste td { font-size: 9.5pt; }
+
+/* ---- conditions + signature ---- */
+.bas { position: relative; margin-top: 3.2mm; break-inside: avoid; display: flex; justify-content: space-between; align-items: flex-start; }
+.gauche { width: 105mm; }
+.conditions { padding-left: 2.4mm; font-size: 10pt; line-height: 4.2mm; }
+.conditions .p { min-height: 4.2mm; }
+.conditions .puce { padding-left: 9.6mm; position: relative; }
+.conditions .puce::before { content: "•"; position: absolute; left: 6.3mm; }
+.conditions .autoliq { font-weight: 700; margin-bottom: 2mm; }
+.signature { width: 92.9mm; height: 29.6mm; border: var(--trait) solid #000; border-radius: 0; padding: 2.4mm 2.4mm; font-weight: 700; font-size: 11pt; line-height: 4.6mm; flex: none; margin-right: 0; }
+.encadre-tva { margin-top: 3.2mm; border: var(--trait) solid #000; padding: 1.6mm 2.4mm 2.4mm; font-size: 10pt; line-height: 4.2mm; break-inside: avoid; }
+.encadre-tva .titre { font-weight: 700; font-style: italic; margin-bottom: 2.2mm; }
+.encadre-tva .p { min-height: 4.2mm; }
+.encadre-tva .p:empty { min-height: 2.2mm; }   /* ligne vide (sous le titre) : même écart que l'ancien titre */
+.texte-libre { margin-top: 8.6mm; padding-left: 2.4mm; font-size: 10pt; line-height: 4.2mm; }
+.texte-libre .puce { padding-left: 9.6mm; position: relative; }
+.texte-libre .puce::before { content: "•"; position: absolute; left: 6.3mm; }
+.texte-libre .p { min-height: 4.2mm; }
+
+/* ---- pied de page ---- */
+.pied { margin-top: auto; padding-top: 3mm; font-size: 10pt; line-height: 4.2mm; break-inside: avoid; flex: none; }
+.pied .mentions .p { margin-bottom: 1.1mm; padding-left: 0.4mm; }
+.pied .banque { font-size: 9pt; font-weight: 700; padding-left: 0.4mm; margin-top: 0.3mm; }
+.pied .trait { border-top: 1pt solid #000; margin: 0.5mm 0 0.2mm; }
+.pied .petit { font-size: 7.9pt; line-height: 3.6mm; padding-left: 0.4mm; }
+.pied .ref-doc { text-align: right; font-family: Tahoma, Verdana, "DejaVu Sans", sans-serif; font-size: 10pt; margin-top: 3.3mm; padding-right: 3mm; }
+/* ---- feuille d'information TVA réduite (dernière page) ---- */
+.page.annexe { break-before: page; }
+.annexe .logo-annexe { width: 52mm; position: absolute; left: 0; top: 0; }
+.annexe .haut { position: relative; height: 15mm; flex: none; }
+.annexe .corps { font-size: 11pt; line-height: 5.1mm; padding: 0 2mm; max-width: 174mm; }   /* comme la feuille d'origine (Calibri 11) */
+.annexe h1 { position: absolute; left: 0; right: 0; top: 0; text-align: center; color: #ff0000; font-size: 11pt; font-weight: 700; margin: 0; }
+.annexe h2 { font-size: 11pt; font-weight: 700; text-decoration: underline; margin: 0; }
+.annexe .intro { font-style: italic; margin: 0 0 3mm; }
+.annexe p { margin: 0 0 3.5mm; }
+.annexe p.espace { margin-top: 6mm; }
+.annexe ul { margin: 0 0 3.5mm; padding-left: 6mm; }
+.annexe ul.carres { list-style: none; padding-left: 0; }
+.annexe ul.carres > li { position: relative; padding-left: 6mm; margin-bottom: 1.5mm; }
+.annexe ul.carres > li::before { content: "\25A1"; position: absolute; left: 0; }
+.annexe ul.ronds { list-style: none; padding-left: 11mm; margin-top: 1mm; }
+.annexe ul.ronds > li { position: relative; padding-left: 6mm; margin-bottom: 4mm; }
+.annexe ul.ronds > li::before { content: "o"; position: absolute; left: 0; }
+.annexe ul.puces { padding-left: 10mm; }
+.annexe table.definitions { border-collapse: collapse; width: 100%; margin: 3mm 0 4mm; font-family: "Times New Roman", "Liberation Serif", serif; font-size: 10.5pt; line-height: 4.5mm; }
+.annexe table.definitions th, .annexe table.definitions td { border: 0.6pt solid #000; padding: 0.8mm 1.5mm; vertical-align: middle; }
+.annexe table.definitions th { font-weight: 700; }
+.annexe table.definitions td { text-align: justify; }
+.annexe table.definitions td.terme { width: 42mm; text-align: center; }
+.annexe .ref-doc { margin-top: auto; text-align: right; font-family: Tahoma, Verdana, "DejaVu Sans", sans-serif; font-size: 10pt; padding-right: 3mm; }
+.erreur { padding: 30px; font-family: system-ui, sans-serif; color: #b42318; }
+
+/* ---- en-tête et pied de page personnalisés (éditeur de mise en page) ---- */
+.entete-perso, .pied-perso { position: relative; flex: none; }
+.pied-perso { padding-top: 0; margin-top: auto; }
+.entete-perso > *, .pied-perso > * { position: absolute; }
+.pied-perso .trait { margin: 0; }
+.pied-perso .legal .petit { padding-left: 0.4mm; }
+.zone-texte { font-size: 10pt; line-height: 1.3; overflow: visible; }
+.zone-texte p { margin: 0; }
+
+/* ---- factures (v0.7) ---- */
+.cartouche.facture .date { left: auto; right: 2mm; }   /* facture : la date à droite (pas de « Devis gratuit ») */
+.cartouche.facture .objet { background: #ffc28a; }   /* bande orange, comme vos factures Batifree */
+.cartouche.facture.avoir .objet { background: #a9cdf5; }   /* avoir : bande bleue */
+.bas-facture .encadre-tva.a-droite { width: 92.9mm; margin-top: 0; flex: none; }
+table.resume-acompte { border-collapse: collapse; margin: 0 0 4mm 2.5mm; font-family: Tahoma, Verdana, "DejaVu Sans", sans-serif; font-size: 9.3pt; }
+table.resume-acompte td { border: var(--trait) solid #000; height: 5.6mm; padding: 0 1.2mm; white-space: nowrap; }
+table.resume-acompte td:first-child { font-weight: 700; }
+table.resume-acompte td:last-child { text-align: right; min-width: 24mm; }
+.filigrane { position: absolute; left: 0; right: 0; top: 42%; text-align: center; font-size: 96pt; font-weight: 700; color: rgba(200, 30, 30, 0.13);
+             transform: rotate(-35deg); pointer-events: none; z-index: 10; letter-spacing: 6px; }
+table.lignes.acompte col.c-tot { width: 30mm; }
+table.lignes col.c-av { width: 12.5mm; }
+/* facture de situation : récapitulatif HT / TTC */
+table.resume-acompte.resume-situation th { font-weight: 700; text-align: right; padding: 0 1.2mm; height: 5mm; }
+table.resume-acompte.resume-situation th:not(:first-child) { border: var(--trait) solid #000; background: #e6e6e6; text-align: center; white-space: nowrap; }
+table.resume-acompte.resume-situation td:not(:first-child) { text-align: right; min-width: 22mm; }
+table.resume-acompte .sous-libelle { font-weight: 400; font-size: 7.5pt; line-height: 1.1; margin: -0.3mm 0 0.4mm; }
+/* facture : l'impression directe (Ctrl+P) ne donnerait pas le PDF Factur-X */
+.avis-impression { display: none; }
+@media print {
+  body.facture-apercu #zone { display: none; }
+  body.facture-apercu .avis-impression { display: block; padding: 30mm 20mm; font-size: 16pt; }
+}
+/* facture : TVA, récapitulatif et conclusion à gauche ; totaux et encadré TVA réduite à droite */
+.bas-facture { margin-top: 7.8mm; align-items: flex-start; }
+.bas-facture .gauche { width: 108mm; }
+.bas-facture .droite { width: 92.9mm; display: flex; flex-direction: column; align-items: flex-end; gap: 3.2mm; flex: none; }
+.bas-facture table.tva, .bas-facture table.totaux { position: static; }
+.bas-facture table.tva { margin-left: 2.5mm; margin-bottom: 4.5mm; }
+.bas-facture .note-options { position: static; }
+.bas-facture .encadre-tva.a-droite { width: 92.9mm; }
+
+/* facture payée : tampon et signature, sous les totaux (v0.7.49) */
+.tampon-zone { display: flex; align-items: center; justify-content: flex-end; gap: 4mm; margin-top: 4mm; break-inside: avoid; }
+.tampon-paye { display: inline-block; border: 0.7mm double; border-radius: 2mm; padding: 1.2mm 4mm; text-align: center;
+  transform: rotate(-6deg); font-family: Arial, sans-serif; opacity: .9; }
+.tampon-paye .t1 { font-size: 15pt; font-weight: bold; letter-spacing: 1.5pt; line-height: 1.1; }
+.tampon-paye .t2 { font-size: 7.5pt; font-weight: bold; margin-top: .4mm; }
+.tampon-zone .signature-img { max-height: 22mm; max-width: 45mm; object-fit: contain; }
+.bas-facture { position: relative; }
+.bas-facture > .tampon-zone { position: absolute; margin: 0; z-index: 3; mix-blend-mode: multiply; }
+table.lignes tr.ouvrage-gras td.desc > div:first-child { font-weight: 700; }   /* 1re ligne des ouvrages en gras (Réglages > Devis) */

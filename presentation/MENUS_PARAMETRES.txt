@@ -1,0 +1,310 @@
+DF artisan — récapitulatif des menus de Paramètres
+Version 0.48.0 (novembre 2026)
+
+Paramètres (colonne de gauche) : six onglets en haut, chacun découpé en rubriques
+repliables (▾ / ▸). La case « Rechercher un réglage… » cherche dans tous les onglets.
+Les réglages se gardent avec le bouton « Enregistrer » en haut à droite.
+
+Légende :  ■ rubrique   ▸ sous-partie   • champ à remplir ou liste   ☐ case à cocher   [bouton]
+════════════════════════════════════════════════════════════
+ONGLET « COORDONNÉES ENTREPRISE »
+════════════════════════════════════════════════════════════
+
+  ■ Coordonnées
+    [bouton] Changer le logo…
+    [bouton] Retirer
+    • Forme juridique
+    • Nom commercial
+    • Activité (sous le logo)
+    • Dirigeant
+    • Adresse
+    • Code postal
+    • Ville
+    • Téléphone
+    • E-mail
+    • N° TVA
+    • SIRET
+    • SIREN
+    • RM
+    • IBAN
+    • BIC
+    • Adresse de facturation électronique (facultatif)
+
+════════════════════════════════════════════════════════════
+ONGLET « RÉGLAGES »
+════════════════════════════════════════════════════════════
+
+  ■ Devis
+    • Préfixe des devis
+    • Prochain numéro
+    • Validité par défaut (jours)
+    • Champs à remplir dans les devis (encadrés en jaune tant qu'ils sont vides)
+
+  ■ Factures
+    • Préfixe des factures
+    • Prochain n° de facture
+    • Délai de paiement par défaut (jours)
+    • Champs à remplir dans les factures (encadrés en jaune tant qu'ils sont vides)
+    ▸ Supprimer la dernière facture validée
+    [bouton] Supprimer…
+
+  ■ Documents libres (attestations, formulaires…)
+    • Nom de l'onglet des documents libres
+    ☐ Documents libres (attestations, formulaires…) : fonction activée
+    ☐ Bouton « 📄 Document… » dans la fiche des devis et des factures
+
+  ■ Valeurs par défaut diverses
+    • Marge fourniture par défaut
+    • Unité par défaut des ouvrages
+    • Unité par défaut des fournitures
+    ▸ Étude des devis et factures
+    ☐ Première ligne de la désignation des ouvrages toujours en gras (à l'écran et à l'impression ; une facture déjà validée garde sa présentation)
+    • Ouvrages
+    • Articles et fournitures
+    • Main d'œuvre (composition)
+    • Lignes libres
+    • Textes
+    • Police
+    • Taille
+    [bouton] Couleurs d'origine
+    ▸ TVA
+    • Taux de TVA proposés dans les listes (les lignes déjà faites gardent leur taux)
+    • TVA par défaut
+    ▸ Divers
+    ☐ Enregistrer automatiquement les devis et les factures pendant la saisie
+    • Début de l'exercice comptable
+    ☐ Écrire les raccourcis clavier sur les boutons (ex. « + Ouvrage Alt+T ») — ils restent toujours au survol et dans la liste ⌨ Raccourcis
+    ☐ Ouvrir les lignes des listes (devis, factures, clients, catalogue) par un simple clic — sinon : un clic sélectionne la ligne, le double-clic l'ouvre
+    • Itinéraires et cartes
+
+  ■ Options PDF
+    • Dossier des PDF (vide = Documents\BatiDevis\Devis)
+    • Dossier des PDF des factures (vide = Documents\BatiDevis\Factures)
+    • Navigateur utilisé (vide = Edge, trouvé tout seul)
+    ☐ Demander à chaque fois où enregistrer le PDF (nom du fichier proposé, dernier dossier utilisé)
+    • Une fois le PDF d'un devis ou d'une facture créé
+    • Nom du fichier PDF des devis
+    • Nom du fichier PDF des factures
+
+  ■ Champs libres
+    • Champ libre 1 — {{libre1}}
+    • Champ libre 2 — {{libre2}}
+    • Champ libre 3 — {{libre3}}
+    • Champ libre 4 — {{libre4}}
+    • Champ libre 5 — {{libre5}}
+
+  ■ Civilités des clients
+    [boutons] ↑ ↓ ✕ au bout de chaque civilité (monter, descendre, retirer)
+    [bouton] + Ajouter une civilité
+    [bouton] Remettre la liste de départ
+
+  ■ Apparence de l'écran
+    • Cadres et fond
+    • Couleur de l'interface
+    ▸ Couleurs des lignes des listes (selon l'état)
+    [bouton] Couleurs d'origine
+
+════════════════════════════════════════════════════════════
+ONGLET « PERSONNALISATION DES DOCUMENTS »
+════════════════════════════════════════════════════════════
+
+  ■ Devis
+    ▸ Mise en page des devis : en-tête, tableau des lignes, pied de page
+    [bouton] + Nouveau modèle (à partir du modèle d'origine)
+    [bouton] ⟳ Actualiser la liste
+    ☐ Mention « Devis gratuit »
+    [barre de mise en forme] G I S, couleurs du texte, alignement, ⌫ effacer la mise en forme
+    ☐ fond
+    [bouton] ↺
+    ▸ Mentions en bas du devis   [bouton] 👁 Voir les mentions sur le devis
+    • Mentions en bas du devis
+    • Mention avenant
+    [bouton] Insérer un champ ▾
+    [barre de mise en forme] G I S, couleurs du texte, alignement, ⌫ effacer la mise en forme
+    ☐ fond
+    [bouton] ↺
+    ▸ Conclusions des devis
+    • Conclusion des nouveaux devis (par défaut)
+    [bouton] + Nouvelle conclusion
+    ☐ fond
+    [bouton] ↺
+
+  ■ Factures
+    ▸ Mise en page des factures : en-tête, tableau des lignes, pied de page
+    [bouton] + Nouveau modèle (à partir du modèle d'origine)
+    [bouton] ⟳ Actualiser la liste
+    ☐ J'ai opté pour le paiement de la TVA d'après les débits (mention sur les factures)
+    • Mentions en bas des factures
+    • Escompte, indemnité de recouvrement et pénalités de retard (obligatoires)
+    [bouton] Insérer un champ ▾
+    [barre de mise en forme] G I S, couleurs du texte, alignement, ⌫ effacer la mise en forme
+    • Type d'opération par défaut (mention obligatoire)
+    ☐ Rappel du type d'opération (prestation de services) pour les factures à 10 % ou 5,5 %
+    ▸ Tampon « Payée » et signature
+    ☐ Mettre le tampon et la signature sur les factures payées (case cochée par défaut sur chaque facture)
+    • Texte du tampon
+    • Couleur
+    ☐ Ajouter la date et le mode de paiement
+    [bouton] Ajouter ma signature…
+    [bouton] Retirer la signature
+    ▸ Conclusions des factures
+    [bouton] + Nouvelle conclusion de facture
+    ☐ fond
+    [bouton] ↺
+
+  ■ Éléments communs aux devis et aux factures
+    • Couleur et taille des lots à l'impression : titre et total (couleur aussi dans l'étude)
+    • Texte des lignes à l'impression
+    • Assurance décennale
+    • Mention forme juridique
+    [bouton] Insérer un champ ▾
+    [barre de mise en forme] G I S, couleurs du texte, alignement, ⌫ effacer la mise en forme
+    ☐ Ajouter la « Feuille d'information pour la TVA à taux réduit pour le client » (conditions du taux réduit) en dernière page
+    [bouton] ✎ Modifier la feuille…
+    • Introduction par défaut (texte simple)
+    ☐ fond
+    [bouton] ↺
+    [bouton] Insérer un champ ▾
+    [barre de mise en forme] G I S, couleurs du texte, alignement, ⌫ effacer la mise en forme
+    ☐ fond
+    [bouton] ↺
+
+════════════════════════════════════════════════════════════
+ONGLET « TAUX HORAIRE »
+════════════════════════════════════════════════════════════
+    • tableau : Frais fixes annuels, Prévu
+    [bouton] + Ajouter un frais
+    [bouton] + Ajouter une année
+    [bouton] ✎ Formules
+
+════════════════════════════════════════════════════════════
+ONGLET « PLATEFORME AGRÉÉE »
+════════════════════════════════════════════════════════════
+
+  ■ Envoi des factures à la plateforme agréée BÊTA
+    • Envoi
+    • Comment
+    • Identifiant de l'application (client_id)
+    • Secret de l'application (client_secret)
+    [bouton] Tester la connexion
+    • Factures reçues : dossier où les enregistrer (bouton dans le Suivi entrées-sorties)
+    • Nom des fichiers des factures reçues
+    • Adresse du « Flow Service » (envoi et suivi)
+    • Adresse du « Directory Service » (annuaire, facultatif)
+    • Adresse du jeton (OAuth2)
+    • Identifiant (client_id)
+    • Identifiant d'organisation (facultatif)
+    • Secret (client_secret)
+    [bouton] Tester la connexion
+    [bouton] Chercher dans l'annuaire
+    • Adresse de réception de la plateforme
+    • Votre messagerie
+    • Serveur d'envoi (SMTP)
+    • Port
+    • Chiffrement
+    • Votre adresse e-mail (envoi)
+    • Mot de passe d'application
+    ☐ Me mettre en copie de chaque envoi (pour garder une trace dans ma messagerie)
+    [bouton] Envoyer un e-mail d'essai (à moi)
+
+════════════════════════════════════════════════════════════
+ONGLET « GÉNÉRAL »
+════════════════════════════════════════════════════════════
+
+  ■ Ouverture de DF artisan
+    ☐ Ouvrir DF artisan dans sa propre fenêtre, comme un logiciel (Edge en mode application, barre des tâches visible) — au prochain lancement
+    ☐ Afficher une icône dans la zone de notification (près de l'heure) tant que DF artisan tourne — pris en compte au prochain lancement
+
+  ■ Module électricien
+    ☐ Plans d'implantation électrique (murs, portes, fenêtres, prises, interrupteurs, lumières, circuits), rattachés aux clients et aux devis : éclair ⚡ à côté de « DF artisan », ceux d'un devis dans « Affaires associées… »
+    ☐ Étude d'éclairement : disposition des spots d'une pièce, lux au sol, rapport imprimable (éclair ⚡ à côté de « DF artisan »)
+    ☐ Tableaux électriques (BÊTA) : étiquettes à l'échelle (thèmes réglables), schéma unifilaire, synoptique et nomenclature ; rempli depuis un plan ; import et export au format Tiquettes (.json)
+    ☐ Schémas interphone / portail (ALPHA, en cours d'écriture) : appareils à bornes, liaisons avec type de câble et longueur, synoptique et multifilaire, alertes (conducteurs, longueur max, chute de tension), nomenclature des câbles
+    ☐ Mettre ces modules aussi dans la colonne de gauche, à la suite des autres menus (avec un « + » pour en créer un nouveau)
+
+  ■ Correcteur d'orthographe et de grammaire
+    [bouton] Installer / mettre à jour Grammalecte…
+    [bouton] Dictionnaire personnel…
+
+  ■ Profils (entreprises)
+    [bouton] + Nouvelle entreprise…
+    [bouton] ↺ Recréer les données d'essai
+
+  ■ Sécurité
+    [bouton] Définir un mot de passe…
+
+  ■ Installation
+    [bouton] 📁 Dossier des données
+    [bouton] 📁 Sauvegardes
+    [bouton] 📁 Dossier du logiciel
+
+  ■ Sauvegardes
+    ☐ Sauvegarder au démarrage
+    ☐ Sauvegarder en quittant (bouton « Quitter » ou onglet fermé)
+    • Sauvegardes gardées pour aujourd'hui
+    • Nombre de jours de sauvegardes gardés
+    • Copie supplémentaire dans ce dossier (ex. OneDrive)
+    [bouton] Sauvegarder maintenant
+    [bouton] Enregistrer une copie dans…
+    [bouton] Restaurer une sauvegarde…
+    [bouton] Exporter les données (Excel)…
+
+  ■ Reprise depuis Batifree
+    [bouton] ⟳ Catalogue
+    [bouton] ⟳ Entreprise
+    [bouton] ⟳ Clients
+    [bouton] ⟳ Devis
+    [bouton] ⟳ Factures
+    • Fichier Batifree du catalogue (Catalogue.mdb)
+    • Table
+    • Fichier des choix de l'extension prix
+
+  ■ Codes postaux et villes
+    [bouton] Terminer l'installation
+
+  ■ Mises à jour
+    • Dossier où vous téléchargez les nouvelles versions
+
+  ■ À propos
+    [bouton] ⟳ Mettre à jour…
+
+════════════════════════════════════════════════════════════
+AILLEURS (hors Paramètres)
+════════════════════════════════════════════════════════════
+
+  ■ Plans électriques : ⚙ Options (menu ☰ d'un plan), en onglets
+    ▸ Dessin et symboles
+      • Ce plan : épaisseur des nouveaux murs, aimantation à la grille
+      • Tous les plans : taille des symboles à l'écran, largeur des portes et des fenêtres,
+        taille du texte de l'écran Plans, traits des symboles, attente avant de reconnaître
+        un dessin à main levée
+      [bouton] Symboles de la liste : affichés, importés, catégories (noms, ordre)…
+      [bouton] Roue des symboles… (groupes, symboles, tous les outils dont les modes de la main levée,
+        symbole du centre)
+      [bouton] Abréviations lues à main levée…
+    ▸ Circuits
+      ☐ Alertes NF C 15-100 (circuits, remplissage des gaines, volumes de salle d'eau : toutes d'un coup ;
+        coupées au départ dans la version en ligne)
+      [bouton] Circuits spécialisés…
+    ▸ Pieuvre / moulure (gaines, moulures, goulottes : couleurs et tailles)
+      ☐ Repère des fils, section des fils, diamètre de la gaine, nom de la gaine,
+        nommer les nouvelles gaines, courber juste après la pose
+      • Fils tapés dans une gaine : lettres de fonction ou de couleur
+      • Gaines entre boîtes : repère des alimentations (Alim PC… ou C1…)
+      • Repère écrit (appareil d'arrivée, de départ, circuit)
+      [bouton] Repères et fils par appareil…   [bouton] Diamètres des gaines…
+      [bouton] Couleurs des fils…
+      • Couleur des moulures ; tailles de moulures (largeur × épaisseur, ex. 22x12, 32x12)
+      • Couleur des goulottes ; tailles de goulottes (ex. 40x25, 60x40)
+    ▸ Impression
+      • Taille des symboles et des textes sur le papier (proposée pour les nouveaux plans)
+    ▸ Devis et métrés
+      ☐ Récupérer les ouvrages du plan dans son devis ; type de chantier proposé
+      [bouton] Ouvrages des appareils… (ensembles d'appareils, puis appareils à l'unité)
+      ☐ Longueurs des gaines et des fils et registre des gaines
+      • Parcours des gaines mesuré : en ligne droite, d'équerre, le tracé dessiné
+      [bouton] Hauteurs et réserves… (dont prises hautes, moulures en partie basse et haute,
+        passage au-dessus des portes)
+
+  ■ Fenêtre « Accès depuis une tablette » (colonne de gauche, en bas)
+  ■ Profils (colonne de gauche, en bas : profil principal, profil d'essai, autres entreprises)

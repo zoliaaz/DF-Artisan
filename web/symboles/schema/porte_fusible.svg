@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DF artisan — Coupe-circuit sectionneur (symbole du schéma unifilaire, cadre 40 × 60 : le fil arrive en haut au milieu (20, 0) et repart en bas (20, 60)).
+     Traits sans remplissage, couleur « currentColor » (noir à l'impression). Épaisseur : celle du programme si aucune n'est donnée. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 60" width="80" height="120">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 0v18"/><path d="M20 42v18"/><path d="M15.5 18h9"/><path d="M20 42L10.5 20"/><rect x="11.4" y="24.5" width="6" height="13" rx=".5" transform="rotate(-23.5 14.4 31)"/></g>
+</svg>

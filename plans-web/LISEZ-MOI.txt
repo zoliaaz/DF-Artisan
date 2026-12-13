@@ -1,0 +1,70 @@
+PLANS ÉLECTRIQUES — module de plans de DF artisan, en version autonome
+========================================================================
+
+Plans d'implantation électrique en 2D : murs, portes, fenêtres, appareillage (symboles
+NF C 15-100), liaisons interrupteur → lumières, circuits, liste du matériel, impression.
+Gratuit, sans installation, sur PC comme sur tablette, même hors connexion.
+
+Module issu de DF artisan, logiciel de devis et factures spécialisé dans le bâtiment, EN COURS DE
+DÉVELOPPEMENT : il peut comporter des erreurs, vérifiez toujours vos plans.
+- Alertes NF C 15-100 : désactivées au départ ; à activer dans ⚙ Options du plan > Circuits. C'est une
+  aide pour électricien averti : elles peuvent être fausses ou incomplètes et ne remplacent ni la norme
+  ni la vérification sur place.
+- Un bug, une idée : ouvrez une « issue » sur la page GitHub du projet (lien en bas de la colonne de
+  gauche de la page en ligne).
+- Licence : la même que DF artisan (LICENCE.txt) : gratuit, modifiable, utilisable pour votre activité
+  professionnelle (faire vos plans de chantier) ; le module lui-même ne peut pas être vendu, même modifié, ni proposé comme service en ligne payant (SaaS).
+
+UTILISER
+- En ligne : ouvrez l'adresse de la page dans Chrome, Edge ou Firefox. Sur une tablette, menu du
+  navigateur > « Installer l'application » / « Ajouter à l'écran d'accueil » : elle s'ouvre
+  ensuite comme une application, même sans internet.
+- Sans internet ni serveur : dézippez le dossier et double-cliquez sur index.html. Tout marche, sauf un
+  fond de plan en PDF (le navigateur l'interdit dans ce cas : utilisez une image, photo ou capture) et
+  l'installation comme application. Gardez toujours le dossier au même endroit : les plans sont
+  rattachés à l'adresse de la page dans le navigateur.
+
+VOS PLANS
+- Ils sont gardés dans le navigateur, sur cet appareil (pas sur internet, pas d'un appareil à
+  l'autre). Effacer les données du site les efface aussi.
+- « 💾 Enregistrer mes plans (fichier) » : tous vos plans dans un fichier .plans.json, à garder
+  comme sauvegarde ou à ouvrir sur un autre appareil avec « 📂 Ouvrir un fichier de plans ».
+  Colonne bleue réduite : 💾 et 📂 sont dans la barre du plan, à côté du menu.
+- « ⚙ Enregistrer mes options (fichier) » / « ↺ Restaurer mes options » : vos options (dont la roue des
+  symboles), symboles importés, ensembles et réglages d'affichage (mode tablette, droitier / gaucher), à garder ou à reprendre sur un autre appareil.
+- « 🖨 PDF / Imprimer » (barre du plan) : impression, ou PDF avec « Enregistrer au format PDF ».
+- Volumes de salle d'eau (V1, V2) : cachés au départ ; ⚙ Options du plan > Circuits pour les dessiner.
+
+AVEC DF ARTISAN
+- Dans DF artisan, liste des plans : « 💾 Exporter pour la tablette… » crée un fichier de plans (avec vos
+  options et symboles importés), à ouvrir ici avec « 📂 Ouvrir un fichier de plans ».
+- Au retour : ici « 💾 Enregistrer mes plans (fichier) », puis dans DF artisan « 📂 Importer un fichier de
+  plans… » : les plans venus de DF artisan sont mis à jour (en copie s'ils y ont aussi changé), ceux faits
+  ici sont ajoutés.
+
+DIFFÉRENCES AVEC DF ARTISAN
+Pas de clients, devis ni factures ; pas d'accès tablette par le réseau (inutile : la page s'ouvre
+directement sur la tablette). L'impression passe par celle du navigateur (« Enregistrer au format
+PDF » pour un PDF).
+
+Licence : voir LICENCE.txt (gratuit, utilisable pour votre activité professionnelle ; le logiciel lui-même ne
+peut être ni vendu, ni loué, ni inclus dans une offre payante).
+
+Mot de l'auteur et don : le texte du bouton « Mot de l'auteur » est dans mot-auteur.md (Markdown simple :
+titres #, **gras**, *italique*, [liens](https://…), listes -) ; l'adresse du bouton de don (Ko-fi) et celle du
+dépôt GitHub sont dans auteur.json. Fichier vide ou adresse vide : le bouton n'apparaît pas.
+
+Rappel d'enregistrement : quand vos plans ont changé depuis leur dernier enregistrement en fichier, depuis plus de
+15 minutes, « ⚠ Plans à enregistrer » apparaît à côté de « + Nouveau plan » (en dessinant : un « ! » rouge sur la disquette) ; un clic pour
+enregistrer, remettre à plus tard, ou régler le délai (10, 15, 30 min, 1 h, jamais).
+
+Nouvelle version : quand la page en ligne a changé, un bandeau « Une nouvelle version des plans est disponible »
+apparaît en haut ; « Recharger la page » la prend, vos plans et vos options sont gardés. « 📋 Nouveautés » (bas de la
+colonne bleue) : correctifs, ajouts et modifications des dernières versions (fichier nouveautes.md).
+
+Vidéos : le bouton « 🎬 Vidéos » (colonne bleue) liste les vidéos d'explication écrites dans videos.md : une vidéo par
+titre « ## », son explication dessous, puis son lien (YouTube…, ou un fichier du dossier videos/, ex. videos/murs.mp4).
+Sans vidéo, le bouton n'apparaît pas.
+
+Installer comme une application (icône sur l'écran d'accueil, plein écran, hors connexion) : bouton « 📲 Installer
+l'application » de la colonne bleue (Android, Chrome, Edge ; sur iPhone : Partager > Sur l'écran d'accueil).

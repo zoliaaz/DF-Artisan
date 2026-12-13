@@ -1,0 +1,1 @@
+typing_extensions.py : Python Software Foundation License (PSF-2.0), voir https://github.com/python/typing_extensions/blob/main/LICENSE

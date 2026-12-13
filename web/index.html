@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DF artisan</title>
+<link rel="icon" type="image/png" sizes="256x256" href="icone.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232d4ea2'/><path d='M18 4 9 18h6l-2 10 10-15h-6z' fill='%23f5d14b'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="barre-gauche">
+  <div class="marque"><button id="bouton-menu" class="bouton-menu" title="Afficher le menu">☰</button><span class="nom-logiciel">DF artisan</span><button id="bouton-electricien" class="bouton-electricien module-electricien" title="Module Électricien : plans, éclairage, tableaux"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13.5 2 4.5 13.5h6L9.5 22l9-12h-6z" fill="currentColor" stroke="rgba(0,0,0,.35)" stroke-width="1" stroke-linejoin="round"/></svg></button></div>
+  <nav id="nav">
+    <div class="nav-ligne"><button data-section="devis" class="actif"><svg class="icone-nav" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 14.2c0-4 2.9-7.2 6.4-7.2s6.4 3.2 6.4 7.2"/><path d="M10 7v3.6M7 8v2.8M13 8v2.8"/><path d="M1.6 14.2h16.8v2H1.6z"/></svg>Devis</button><button class="nav-plus" data-nouveau="devis" title="Nouveau devis">+</button></div>
+    <div class="nav-ligne"><button data-section="factures"><svg class="icone-nav" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="5" width="16.4" height="10" rx="1.5"/><circle cx="10" cy="10" r="2.4"/><path d="M4.5 7.6v0M15.5 12.4v0"/></svg>Factures</button><button class="nav-plus" data-nouveau="factures" title="Nouvelle facture sans devis (dépannage…). Pour facturer un devis : bouton « Facturer » du devis.">+</button></div>
+    <div class="nav-ligne"><button data-section="clients"><svg class="icone-nav" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.2" cy="6.5" r="2.7"/><path d="M2 16.5c.4-3 2.6-4.8 5.2-4.8s4.8 1.8 5.2 4.8"/><circle cx="14" cy="7.2" r="2.2"/><path d="M13.4 11.7c2.3 0 4 1.5 4.5 4.3"/></svg>Clients</button><button class="nav-plus" data-nouveau="clients" title="Nouveau client">+</button></div>
+    <div class="nav-ligne"><button data-section="catalogue"><svg class="icone-nav" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.2C5 3 7.6 3 10 4.4c2.4-1.4 5-1.4 7 -.2V16c-2-1.2-4.6-1.2-7 .2-2.4-1.4-5-1.4-7-.2z"/><path d="M10 4.4V16.2"/></svg>Catalogue</button><button class="nav-plus" data-nouveau="catalogue" title="Nouvel article ou ouvrage (selon l'onglet du catalogue)">+</button></div>
+    <div class="nav-ligne"><button data-section="suivi" title="Suivi des entrées et sorties d'argent (factures clients et fournisseurs, banque, synthèse) : un suivi de gestion, pas une comptabilité"><svg class="icone-nav" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V4M2.8 7.2 6 4l3.2 3.2"/><path d="M14 4v12M10.8 12.8 14 16l3.2-3.2"/></svg>Suivi entrées-sorties</button></div>
+    <div class="nav-ligne"><button data-section="chantiers" title="Rentabilité des chantiers : temps passé, taux horaire, manque à gagner"><svg class="icone-nav" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17.5h15"/><path d="M4.5 14.5v-3M8.5 14.5v-6M12.5 14.5v-4M16.5 14.5V5"/></svg>Rentabilité des chantiers</button></div>
+    <div class="nav-ligne"><button data-section="reglages"><svg class="icone-nav" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Paramètres</button></div>
+  </nav>
+  <div id="mise-a-jour"></div>
+  <div id="etat-enregistrement" class="etat"></div>
+  <div id="profil"></div>
+  <button class="nav-doc" onclick="window.open('aide/index.html', '_blank')" title="Documentation : toutes les fonctions du logiciel, menu par menu (s'ouvre dans un nouvel onglet)"><span class="doc-texte">📖 Documentation</span><svg class="doc-bulle" viewBox="0 0 28 26" width="26" height="24" aria-hidden="true"><path d="M4 2h20a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H12l-6 5v-5H4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="#fff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="14" y="15.5" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial" fill="#1f2430">?</text></svg></button>
+  <button id="bouton-plein-ecran" class="nav-reseau" title="Plein écran (F11) : cache les barres du navigateur ; encore un clic, ou Échap, pour revenir"><span class="reseau-icone">⛶</span><span class="reseau-texte">Plein écran</span></button>
+  <button id="bouton-reseau" class="nav-reseau cache" title="Accès depuis une tablette ou un téléphone du réseau local (Wi-Fi) : ouvrir ou fermer"><span class="reseau-icone">📶</span><span class="reseau-texte">Tablette : accès fermé</span></button>
+  <div class="pied-gauche"><button id="replier-gauche" class="replier-gauche" title="Masquer cette colonne pour gagner de la place (le menu reste accessible par ☰)">« Réduire</button><button id="quitter" class="replier-gauche" title="Fermer DF artisan (le logiciel et sa fenêtre noire)"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" style="vertical-align:-1px;margin-right:4px"><path d="M8 1.5v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M4.6 3.9a5.2 5.2 0 1 0 6.8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>Quitter</button></div>
+</aside>
+<main id="contenu"></main>
+<div id="modale" class="modale cache"><div class="modale-boite" id="modale-boite"></div></div>
+<div id="toast" class="toast cache"></div>
+<script src="riche.js"></script>
+<script src="js/base.js"></script>
+<script src="js/listes.js"></script>
+<script src="js/devis.js"></script>
+<script src="js/clients.js"></script>
+<script src="js/catalogue.js"></script>
+<script src="js/parametres.js"></script>
+<script src="js/etude_clavier.js"></script>
+<script src="js/factures.js"></script>
+<script src="js/correcteur.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/plan_photo.js"></script>
+<script src="js/eclairage.js"></script>
+<script src="js/armoires.js"></script>
+<script src="js/schema_symboles.js"></script>
+<script src="js/etiquettes.js"></script>
+<script src="js/schemas.js"></script>
+<script src="js/interventions.js"></script>
+<script src="js/profils_demarrage.js"></script>
+<script src="suivi_grille.js"></script>
+<script src="suivi.js"></script>
+<script src="suivi_chantier.js"></script>
+</body>
+</html>

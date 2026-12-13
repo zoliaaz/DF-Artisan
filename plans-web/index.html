@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans électriques — DF artisan</title>
+<meta name="description" content="Plans d'implantation électrique en 2D : murs, portes, fenêtres, appareillage NF C 15-100, liaisons, circuits. Gratuit, sans installation, hors connexion.">
+<meta name="theme-color" content="#2d4ea2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="256x256" href="icone.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* version autonome : seulement les plans */
+  .barre-gauche #nav .nav-ligne:not(.autonome), #mise-a-jour, #profil, #bouton-reseau, #quitter, #bouton-electricien { display: none !important; }
+  .nav-fichiers { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+  .nav-fichiers button { text-align: left; background: none; border: 0; color: inherit; padding: 6px 10px; border-radius: 6px; cursor: pointer; font: inherit; }
+  .nav-fichiers button:hover { background: rgba(255,255,255,.12); }
+  .apropos-autonome { font-size: 11.5px; opacity: .75; padding: 6px 10px; line-height: 1.35; }
+  body.gauche-repliee .apropos-autonome { display: none; }
+  /* colonne réduite : seul le bouton « » » (remettre la colonne) reste visible */
+  body.gauche-repliee .nav-fichiers > :not(#replier-gauche) { display: none; }
+  /* colonne bleue réduite : enregistrer et ouvrir passent dans la barre du plan, à côté du menu */
+  .fichiers-autonome { display: none !important; }
+  body.gauche-repliee .fichiers-autonome { display: inline-flex !important; }
+  /* don : lien en bouton, discret */
+  /* don : un café en haut à droite ; 1er clic : une bulle « Faire un don », 2e clic (ou clic sur la bulle) : Ko-fi */
+  .don { position: fixed; top: 10px; right: 12px; z-index: 900; }
+  .don-cafe { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #d6dbe4; background: #fff; font-size: 18px; line-height: 1; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  .don-cafe:hover { background: #fff7ed; }
+  .don-bulle { display: none; position: absolute; top: 42px; right: 0; white-space: nowrap; background: #1f2937; color: #fff; padding: 7px 12px; border-radius: 8px; font: 600 13px/1.2 system-ui, sans-serif; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  .don-bulle::before { content: ""; position: absolute; top: -6px; right: 12px; border: 6px solid transparent; border-top: 0; border-bottom-color: #1f2937; }
+  .don.ouvert .don-bulle { display: block; }
+  /* rappel d'enregistrement en fichier : ⚠ à côté de « + Nouveau plan », de 💾, et sur « Enregistrer mes plans » */
+  .alerte-sauvegarde { display: none !important; background: #fff7ed !important; border-color: #f59e0b !important; color: #b45309 !important; font-weight: 600; }
+  body.a-sauver .alerte-sauvegarde { display: inline-flex !important; }
+  body.a-sauver #exporter::after { content: " ⚠"; color: #fbbf24; }
+  /* en dessinant : un « ! » rouge sur la disquette de la barre du plan */
+  .disquette { position: relative; }
+  body.a-sauver .disquette::after { content: "!"; position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; border-radius: 50%; background: #dc2626; color: #fff; font: 700 11px/16px system-ui, sans-serif; text-align: center; box-shadow: 0 0 0 2px #fff; }
+  /* place pour le café, en haut à droite */
+  .plan-haut { padding-right: 44px; }
+  #contenu .entete-liste { padding-right: 46px !important; }
+  .nav-fichiers .nav-reseau, .nav-fichiers .replier-gauche { margin: 0; }
+  body.gauche-repliee #auteur-liens { display: none !important; }
+  /* nouveautés (bas de la colonne bleue) ; point orange : pas encore vues */
+  .nouveautes { background: none; border: 0; color: inherit; padding: 6px 10px; border-radius: 6px; cursor: pointer; font: inherit; text-align: left; width: 100%; }
+  .nouveautes:hover { background: rgba(255,255,255,.12); }
+  .nouveautes.non-vu::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: #f59e0b; vertical-align: middle; }
+  body.gauche-repliee .nouveautes { display: none; }
+  .barre-gauche > .pied-gauche { margin-top: auto; padding-bottom: 8px; }
+  .nouveautes-liste h2 { font-size: 16px; } .nouveautes-liste h3 { font-size: 14px; margin: .7em 0 .2em; } .nouveautes-liste ul { margin: 0 0 .5em; padding-left: 1.2em; }
+  /* nouvelle version en ligne : bandeau en haut, au milieu */
+  .bandeau-maj { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 950; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: #fff7ed; border: 1px solid #f59e0b; color: #7c2d12; padding: 8px 12px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.2); max-width: calc(100vw - 24px); font-size: 14px; }
+  .bandeau-maj.cache { display: none; }
+  .liste-videos { display: flex; flex-direction: column; gap: 12px; }
+  .video-ligne { border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px 12px; }
+  .video-titre { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .video-titre .btn { flex: none; }
+  .video-ligne h3 { margin: 0; font-size: 15px; } .video-ligne p { margin: .3em 0; }
+  .mot-auteur { max-width: 620px; line-height: 1.5; } .mot-auteur h2, .mot-auteur h3 { margin: .6em 0 .3em; }
+</style>
+</head>
+<body>
+<aside class="barre-gauche">
+  <div class="marque"><button id="bouton-menu" class="bouton-menu" title="Afficher le menu">☰</button><span class="nom-logiciel">Plans électriques</span><button id="bouton-electricien" class="bouton-electricien"></button></div>
+  <nav id="nav">
+    <div class="nav-ligne autonome"><button data-section="plans" class="actif">Mes plans</button><button class="nav-plus" id="nouveau-plan" title="Nouveau plan">+</button></div>
+  </nav>
+  <div class="nav-fichiers">
+    <button id="exporter" title="Tous vos plans dans un fichier (sauvegarde, ou pour les ouvrir sur un autre appareil)">💾 Enregistrer mes plans (fichier)</button>
+    <button id="importer" title="Ouvrir un fichier de plans (.plans.json) : les plans sont ajoutés à ceux déjà là">📂 Ouvrir un fichier de plans</button>
+    <button id="exporter-options" title="Vos options (⚙ Options des plans, symboles importés, ensembles) dans un fichier, pour les garder ou les reprendre sur un autre appareil">⚙ Enregistrer mes options (fichier)</button>
+    <button id="importer-options" title="Reprendre vos options depuis un fichier d'options (ou un fichier de plans)">↺ Restaurer mes options</button>
+    <button id="bouton-plein-ecran" class="nav-reseau" title="Plein écran (F11)"><span class="reseau-icone">⛶</span><span class="reseau-texte">Plein écran</span></button>
+    <button id="installer-appli" title="Installer les plans comme une application (icône sur l'écran d'accueil ou le bureau, plein écran, hors connexion)">📲 Installer l'application</button>
+    <button id="videos" style="display:none" title="Vidéos d'explication">🎬 Vidéos</button>
+    <button id="mot-auteur" style="display:none" title="Quelques mots de l'auteur sur ce module">✍ Mot de l'auteur</button>
+    <button id="replier-gauche" class="replier-gauche" title="Masquer cette colonne pour gagner de la place (le menu reste accessible par ☰)">« Réduire</button>
+  </div>
+  <div id="mise-a-jour"></div>
+  <div id="etat-enregistrement" class="etat"></div>
+  <div id="profil"></div>
+  <div class="apropos-autonome">Vos plans restent dans ce navigateur, sur cet appareil : enregistrez-les de temps en temps en fichier.<br>Module de plans issu de <b>DF artisan</b>, logiciel de devis et factures spécialisé dans le bâtiment, <b>en cours de développement</b> : il peut comporter des erreurs.<a id="lien-retours" href="#" target="_blank" rel="noopener" style="color:inherit;display:block;margin:4px 0">Signaler un bug, proposer une idée (GitHub)</a><div style="margin-top:4px">Gratuit, utilisable pour votre activité professionnelle ; le module lui-même ne peut pas être vendu, ni proposé en service en ligne payant (voir LICENCE.txt).</div></div>
+  <div class="nav-fichiers" id="auteur-liens" style="display:none">
+  </div>
+  <button id="bouton-reseau" class="nav-reseau cache"><span class="reseau-icone"></span><span class="reseau-texte"></span></button>
+  <div class="pied-gauche"><button id="nouveautes" class="nouveautes" title="Correctifs, ajouts et modifications des dernières versions">📋 Nouveautés</button><button id="quitter" class="replier-gauche"></button></div>
+</aside>
+<main id="contenu"></main>
+<div id="don" class="don" style="display:none"><button id="don-cafe" class="don-cafe" title="Soutenir le projet">☕</button><a id="don-bulle" class="don-bulle" target="_blank" rel="noopener"></a></div>
+<div id="modale" class="modale cache"><div class="modale-boite" id="modale-boite"></div></div>
+<div id="toast" class="toast cache"></div>
+<script src="sans-serveur.js"></script>
+<script src="riche.js"></script>
+<script src="js/base.js"></script>
+<script src="js/listes.js"></script>
+<script src="js/devis.js"></script>
+<script src="js/etude_clavier.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/plan_photo.js"></script>
+<script src="autonome.js"></script>
+</body>
+</html>

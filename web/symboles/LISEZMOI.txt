@@ -1,0 +1,11 @@
+Symboles électriques normalisés — NF C 15-100 (France)
+Format : SVG 1.1 (vectoriel, importable dans Visio, Illustrator, Inkscape…)
+
+Source : CalculPro — https://calculpro.fr/outils/electricite
+Référence normative : NF C 15-100 / NF EN 60617
+
+Symboles redessinés d'après la nomenclature officielle (aucune extraction
+graphique des documents originaux). Utilisation libre dans vos schémas et
+plans, y compris à usage professionnel. La revente du bundle en l'état est
+interdite. Fourni sans garantie : vérifiez la conformité de vos schémas
+avec la version en vigueur de la norme applicable.

@@ -1,0 +1,196 @@
+DF artisan — liste des fonctionnalités
+======================================
+
+Logiciel de devis et factures pour les artisans du bâtiment. Il tourne sur le PC (Windows ou Linux), dans le
+navigateur, sans abonnement ni connexion obligatoire : les données restent chez vous. Accès possible depuis une
+tablette du même Wi-Fi.
+
+
+DEVIS
+-----
+- Devis en lots sur 5 niveaux, ouvrages composés (main d'œuvre, fournitures, autres achats, sous-ouvrages),
+  lignes libres et textes.
+- Ajout depuis le catalogue (ouvrages, articles, lots, textes), composition modifiable pour le devis seul.
+- Prix calculé (déboursé × frais généraux × bénéfice) ou figé / imposé, ligne par ligne ou pour tout le devis.
+- Options (prix affiché, non compté), quantité d'un lot (logements identiques), lot non compté.
+- TVA ligne par ligne (20 / 10 / 5,5 / 0 %), autoliquidation, mention TVA réduite à signer et feuille
+  d'information jointe, avertissements de cohérence.
+- Postes (+/-) : remises, plus-values, frais, en montant ou en % ; arrondi vers le bas.
+- Introduction et conclusion mises en forme ; modèles de conclusion (1 acompte, 2 acomptes, autoliquidation…)
+  avec échéancier d'acomptes calculé ; champs automatiques {{...}}.
+- Client, interlocuteur, adresse de chantier, début et durée des travaux, champs libres.
+- Onglet Analyse : ventilation du prix, marge brute, heures, taux horaire prévu et réel, graphiques.
+- Onglet Achats : matériel regroupé par fournisseur, heures par taux, feuille de commande imprimable.
+- Aperçu fidèle, PDF direct, version sans prix pour le chantier (avec colonne Notes).
+- Déplacer une ligne, un lot ou plusieurs éléments à l'endroit cliqué dans l'étude.
+- Duplication, états (brouillon, envoyé, accepté, refusé, annulé), affaires associées (devis, factures, plans).
+- Correcteur d'orthographe et de grammaire (Grammalecte, hors connexion), dictionnaire personnel.
+- Raccourcis clavier complets, annuler / rétablir, enregistrement automatique.
+- Itinéraire jusqu'au chantier (Google Maps ou OpenStreetMap).
+
+FACTURES
+--------
+- Depuis un devis : facture d'acompte (montant ou %), facture de situation (avancement ligne par ligne ou en %,
+  récapitulatif des situations précédentes), facture de solde ou totale (acomptes et situations déduits).
+- Facture sans devis (dépannage).
+- Validation avec numéro définitif sans trou, contrôle des mentions obligatoires ; facture validée non
+  modifiable, correction par avoir.
+- Règlements partiels ou complets (mode, date, n° de chèque), reste dû, échéances, retards ;
+  tampon « PAYÉE » et signature à l'impression.
+- Facture électronique Factur-X profil EN 16931 (PDF/A-3 + XML), conforme à la réforme.
+- Envoi à la plateforme agréée : par e-mail, par l'API SUPER PDP (statuts, contrôle, factures reçues) ou par
+  l'API standard AFNOR (non testée) ; identifiants chiffrés sur le PC.
+- Factures fournisseurs reçues rangées toutes seules dans le dossier du mois.
+
+MODÈLES DE DOCUMENTS (ENTIÈREMENT PERSONNALISABLES)
+--------------------------------------------------
+- Éditeur de mise en page à la souris : en-tête, pied de page, logo, zones de texte avec champs du document,
+  traits, guides, superposition, zoom, annuler.
+- Modèles séparés pour les devis et les factures, bibliothèque de modèles, retour à l'impression d'origine.
+- Mentions, polices, interlignes, colonnes du tableau, couleurs des lots, nom des fichiers PDF.
+- Documents libres : attestations (mise en sécurité, consignation…), formulaires, courriers, sur un modèle
+  entièrement libre rempli automatiquement avec le client, le devis ou la facture (fonction désactivable).
+
+CLIENTS
+-------
+- Particuliers et professionnels, n° de TVA calculé depuis le SIREN / SIRET, ville d'après le code postal
+  (base de La Poste fournie).
+- Contacts et adresses (interlocuteurs, résidences, chantiers), code client automatique.
+- Fiche client : ses devis, factures et plans.
+- Import de contacts (vCard, CSV Google ou Outlook), export vCard ou CSV.
+
+CATALOGUE
+---------
+- Articles (prix d'achat, coefficient, prix de vente, fournisseur, EAN, famille), articles archivés.
+- Ouvrages composés (fournitures, main d'œuvre en heures, autres achats, sous-ouvrages), prix calculé ou imposé,
+  prix appliqués dans les devis.
+- Lots et textes types, taux de main d'œuvre, familles en arbre.
+- Historique des prix d'un article (histogramme) et documents où il a servi.
+- Mise à jour des prix depuis les sites des fournisseurs avec l'extension Firefox « Import Prix DF artisan ».
+
+SUIVI ENTRÉES-SORTIES (BÊTA) — outil de gestion, pas une comptabilité
+--------------------------------------------------------------------
+- Lecture automatique des factures PDF et Factur-X du dossier des factures, rangement par mois et par exercice.
+- Tableaux mensuels type Excel, synthèse annuelle, comparaison des années, TVA, bénéfice.
+- Relevés bancaires (Excel, CSV ou PDF), rapprochement automatique, salaires et TVA, lignes récurrentes.
+- Formules de calcul modifiables, export Excel.
+
+RENTABILITÉ DES CHANTIERS (BÊTA)
+--------------------------------
+- Une ligne par chantier remplie depuis le devis ou la facture : temps passé, taux horaire réel, manque à gagner.
+- Colonnes et formules personnalisables.
+
+TAUX HORAIRE
+------------
+- Calcul du taux horaire minimum d'après le salaire souhaité, les cotisations et les frais fixes ;
+  comparaison des frais réels par année ; formules modifiables.
+
+MODULE ÉLECTRICIEN (BÊTA, à activer)
+------------------------------------
+Plans d'implantation électrique
+- Murs, portes, fenêtres, ouvertures libres, pièces (surface en m²), niveaux, cotes (intérieures, gardées 🔒).
+- Plus de 45 symboles NF C 15-100 et repères ronds (LL, LV, PC…), symboles importés (SVG) ; liste en catégories
+  repliables et personnalisables (symboles cachés, ordre) ; prise commandée = prise reliée à une commande ;
+  prise haute marquée H.
+- Roue des symboles autour du pointeur (les plus courants, puis les autres au survol ; repères LL, LV… ; liaison,
+  gaine), réglable : groupes, symboles et tous les outils (mur, porte, fenêtre, gomme, gaine, chaque mode de la
+  main levée…).
+- Dessin à main levée au doigt ou à la souris : murs, portes (quart de cercle), fenêtres (rectangle sur un mur),
+  symboles reconnus, liaisons, gaines, notes (libre, cercle, rectangle, flèche) ; abréviations reconnues
+  personnalisables.
+- Photo d'un croquis → murs et portes reconnus ; fond de plan (image ou PDF) mis à l'échelle.
+- Circuits avec repères C1, C2…, calibre, section, alertes NF C 15-100 (toutes désactivables) ; circuit lumière
+  automatique d'une pièce (une commande à la porte ; avec un lit, la 2e en tête de lit, la 3e de l'autre côté) ; circuits spécialisés (four,
+  lave-linge, VMC…) à la pose ou d'un clic.
+- Blocs d'appareillages (double prise, inter + prise…) : entourés, comptés par composition dans le matériel ;
+  à main levée, un trait fermé autour des appareillages les met en bloc.
+- Sanitaires et mobilier (douche, baignoire, WC, lavabo, évier, lits) à leur taille réelle, pour visualiser la
+  pièce (hors matériel et devis) ; volumes 1 et 2 de salle d'eau dessinés, avec alerte ; douche avec ou sans
+  receveur (sans : volume 1 = 1,20 m autour de l'arrivée d'eau).
+- Plusieurs niveaux : traversées de plancher (les gaines et les fils passent d'un étage à l'autre, hauteur d'étage
+  comptée), traversée vers les combles, liaisons entre appareils de deux niveaux (flèche « ↑ Étage »).
+- Plusieurs armoires (TGBT, tableaux divisionnaires) : nom, bâtiment, armoire mère et départ ; circuits rattachés à
+  leur armoire (devinée par les gaines ou choisie), alimentation des armoires dans les gaines.
+- Mode tablette (au doigt), droitier ou gaucher (outils dans la colonne bleue repliée du côté de la main).
+- Liste du matériel par pièce, imprimable (total du plan, puis pièce par pièce, blocs).
+Plans de pieuvre
+- Gaines de la boîte (ou du tableau) à chaque appareil, repiquages, tracé direct, courbé ou à main levée.
+- Fils en traits obliques de couleur (9 couleurs), un lot par appareil, repère (SA, PC…) et section ;
+  fils calculés d'après les appareils et leurs circuits (repiquages, lumières sur les mêmes commandes),
+  fils en plus, lettres de fonction ou de couleur.
+- Diamètre de gaine conseillé selon la règle du tiers (réglable), gaines nommées A, B, C… dans le sens
+  des aiguilles d'une montre, boîtes de dérivation numérotées.
+- Longueurs des gaines et des fils (hauteurs de pose, réserves ; parcours en ligne droite, d'équerre ou suivant le
+  tracé, longueur imposée).
+Moulures et goulottes (apparent)
+- Sur le même plan que les gaines : collées au mur, le long d'un mur, par l'angle ou en faisant le tour de la
+  pièce ; trait de couleur.
+- Portes contournées par-dessus (montée, passage au-dessus, descente comptés) ; pose en partie basse ou haute,
+  descentes et remontées en route (angle, coude) et vers les appareils (↑ ↓), passage au plafond ou dans les
+  combles, départ du plafond (arrivée des combles).
+- Taille conseillée d'après les fils parmi vos tailles (moulures et goulottes).
+- Registre des gaines et moulures imprimable sur A4 : gaines par diamètre, moulures par taille sans double
+  comptage, angles entrants, sortants et plats, fils par section et couleur.
+Impression des plans
+- A4, A3, A3 en 2 feuilles A4, à l'échelle (1:20 à 1:200) ou ajusté.
+- Cartouche conventionnel déplaçable (avec le logo de l'entreprise), légende à droite ou en bas (symboles,
+  départs, gaines et leurs fils), calques imprimés au choix (plan d'implantation, plan de pieuvre…).
+Plan → devis
+- Ouvrages du catalogue associés à chaque genre d'appareil (maison neuve, rénovation, sous moulure), repris
+  dans le devis : un lot par plan, une partie par pièce ; allumages au forfait (simple allumage, va-et-vient,
+  télérupteur…) : ensembles d'appareils reliés composés librement (ex. 1 SA + 1 point lumineux), le reste à l'unité.
+- Appareils sur moulure ou goulotte chiffrés automatiquement avec la colonne « sous moulure ».
+Tableaux électriques (BÊTA) : étiquettes, schéma unifilaire, synoptique, nomenclature
+- Rangées à l'échelle, étiquettes à modifier (fonction, repère, texte sur plusieurs lignes, calibre, section
+  déduite du type de circuit et du calibre, calibre conseillé, phase, pictogramme, couleur, largeur par demi-module), glissées à la souris, annuler /
+  rétablir ; remplies depuis un plan ou importées d'un fichier Tiquettes (.json) ; impression à l'échelle sans en-tête.
+- Installation monophasée, triphasée ou tétrapolaire (pôles proposés).
+- Fonctions électriques : appareil précis (interrupteur-sectionneur, AGCP, différentiels, disjoncteur, fusible,
+  contacteur, télérupteur, minuterie, horloge, bobines MN / MX associées à un appareil, arrêt d'urgence,
+  parafoudre ; rangée invisible : au schéma et à la nomenclature, sans étiquette), courbe,
+  contacts NO / NF, alimenté par, commandé par.
+- Nomenclature en saisie rapide (lignes ajoutées ou supprimées), imprimable.
+- Nombre de récepteurs par départ ; contacteur à plusieurs circuits de puissance ; export .json pour Tiquettes.
+- Liste « Appareil » unique par catégorie : coupure et sectionnement, différentiel, protection, commande, autre.
+- Impression en un document : page de garde, étiquettes (bande des calibres, traits de découpe), schéma en
+  folios (A4 ou A3, renvois des jeux de barres), synoptique (plusieurs tableaux), nomenclature : le dossier client.
+- Schéma unifilaire tiré des étiquettes (symboles normalisés, conducteurs avec le neutre pointé, contacts de
+  commande, repères, calibres, sections), imprimable
+  en A4 ou A3 paysage, en folios.
+- Thèmes à la disposition réglable : zones empilées (repère, pictogramme, texte, calibre…), tailles, couleurs par
+  fonction ou par type de circuit, couleur propre à une étiquette (pastilles des couleurs déjà employées), bord ; hauteurs des zones en mm ;
+  thème « façon Legrand » ; thèmes à vous ; correction d'échelle de l'imprimante.
+Étude d'éclairement
+- Disposition des spots d'une pièce, lux au sol, rapport imprimable.
+Schémas interphone / portail (ALPHA, en cours d'écriture)
+- Appareils à bornes : modèles génériques (platine, poste, combiné 5 fils, alimentation, gâche, ventouse,
+  lecteur et antenne Vigik, motorisation de portail…), vos modèles enregistrés, ou un bloc avec N bornes ; repère et
+  rôle de chaque borne, câble imposé, longueur max selon la notice, état (neuf, existant, à remplacer, en panne).
+- Câbles : type (SYT1, bus 2 fils, multiconducteurs, R2V, H07RN-F, coaxial, Cat 5e / 6 ; liste modifiable),
+  longueur, fils de borne à borne (conducteur et couleur normée du câble : SYT1, PTT 298, Cat 5e / 6, énergie ;
+  couleur personnalisée pour les exceptions ; repère) posés en deux clics, au doigt, ou par « Même repère ».
+- Bornes à leur place réelle (gauche, droite, haut, bas) ; modèles génériques modifiables ou retirés de la liste.
+- Version web autonome (sans DF artisan) fabriquée par outils/fabriquer_schemas_web.py.
+- Vues synoptique et multifilaire, tracé automatique à angle droit, points de jonction, groupes d'appareils
+  (cadre pointillé).
+- Alertes : conducteurs du câble, longueur max, câble imposé, chute de tension.
+- Nomenclature ; impression avec cartouche en A4, A3, A3 en 2 A4 ou grand format sur plusieurs A4.
+Plans électriques (version autonome)
+- Le module de plans existe aussi seul, dans le navigateur sans serveur : pour ceux qui n'utilisent pas DF
+  artisan, ou sur la tablette sur le terrain (par Internet, installable comme une application).
+- Échange avec DF artisan : export des plans choisis, import au retour (mise à jour, copie si changé des deux
+  côtés), symboles et ensembles importés gardés.
+- Page en ligne : issue de DF artisan, en développement (erreurs possibles), lien pour signaler un bug sur GitHub,
+  alertes NF C 15-100 coupées au départ (à activer : aide pour électricien averti). Même licence que DF artisan.
+
+PARAMÈTRES ET OUTILS
+--------------------
+- Plusieurs entreprises (profils) et profil d'essai avec données fictives.
+- Mot de passe et chiffrement des copies ; sauvegardes automatiques, copie dans un autre dossier, restauration.
+- Reprise complète depuis Batifree (entreprise, clients, catalogue, ouvrages, devis, factures), Batifree jamais
+  modifié.
+- Export de toutes les données en Excel, mises à jour du logiciel, thème de couleur.
+- Import depuis Excel (venir d'un autre logiciel) : clients, articles, main d'œuvre, textes, ouvrages, devis et
+  factures ; modèle d'import expliqué, aperçu avant d'écrire, sans doublons.
+- Ouverture dans sa propre fenêtre (comme un logiciel), accès depuis une tablette du réseau local.
+- Recherche dans les paramètres, documentation complète intégrée.
