@@ -4,7 +4,7 @@
 mises à jour de son logiciel, au moment du passage à la facturation électronique.*
 
 Votre logiciel de devis, sur votre PC, sans abonnement et sans mise à jour imposée.
-Il s'affiche dans Firefox mais tourne entièrement chez vous : rien ne part sur Internet.
+Il s'affiche dans votre navigateur internet mais tourne entièrement chez vous : rien ne part sur Internet.
 
 Documentation complète : bouton **📖 Documentation** dans le logiciel, ou fichier [`web/aide/documentation.md`](web/aide/documentation.md).
 
