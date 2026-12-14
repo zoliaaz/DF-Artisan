@@ -11,7 +11,7 @@ Documentation complète : bouton **📖 Documentation** dans le logiciel, ou fic
 Cette version couvre le **catalogue**, les **clients**, les **devis** (en lots et tâches, avec
 options, analyse de marge et liste de matériel) et les **factures** (acomptes, soldes, avoirs,
 règlements), au format de facture électronique **Factur-X**.
-Batifree n'est jamais modifié : vous pouvez continuer à l'utiliser en parallèle.
+
 
 ## Licence
 
@@ -244,9 +244,6 @@ travaillez. **La fermer arrête DF artisan.** Rien ne se perd : tout est enregis
 Vos conclusions se gèrent dans **Paramètres > Conclusions** : modifiez celles reprises de vos
 fichiers Batifree ou créez-en d'autres.
 
-Note sur l'acompte : DF artisan arrondit chaque acompte puis calcule le solde = TTC − acomptes.
-Sur le DE144 cela donne 162,83 + 379,92 = 542,75 €. Batifree affichait un solde de 379,93 €,
-soit un centime de trop au total.
 
 ### Raccourcis clavier de l'étude
 
